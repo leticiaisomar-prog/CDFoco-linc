@@ -1,0 +1,1823 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="var(--acc)">
+<title>CDFoco — Rede social universitária</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@100..900&display=swap');
+:root{--acc:#4A5FC4;--g1:#6B8DD1;--g2:#7363AF;}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;color-scheme:light;background:#DEDCD6;font-family:'Geist','Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;overflow:hidden;}
+body{display:flex;align-items:center;justify-content:center;}
+.ph{width:100%;max-width:400px;height:100vh;max-height:100vh;background:#FFFFFF;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+@media(min-width:500px){.ph{height:780px;max-height:780px;border-radius:36px;border:8px solid #E3E0D8;}body{padding:20px;}}
+.sb{background:#FAF9F6;padding:10px 22px 6px;display:flex;justify-content:space-between;font-size:12px;color:#6B7280;flex-shrink:0;align-items:center;font-weight:600;}
+.sb-right{display:flex;gap:6px;align-items:center;}
+.sb svg{width:14px;height:14px;color:#6B7280;}
+.sc{flex:1;background:#FAF9F6;display:flex;flex-direction:column;overflow:hidden;position:relative;}
+.scr{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.hidden{display:none!important;}
+.tn{background:linear-gradient(135deg,var(--g1),var(--g2));transition:background .3s ease;padding:14px 18px 12px;display:flex;align-items:center;gap:12px;flex-shrink:0;}
+.lh{width:36px;height:36px;border-radius:50%;flex-shrink:0;}
+.tnt{flex:1;}
+.tnb{font-size:11px;color:rgba(255,255,255,0.92);font-weight:600;letter-spacing:0.4px;}
+.tnT{font-size:19px;color:#fff;font-weight:800;margin-top:1px;}
+.icw{width:20px;height:20px;color:#fff;cursor:pointer;}
+
+.tabbar{background:linear-gradient(135deg,var(--g1),var(--g2));transition:background .3s ease;padding:9px 0 8px;display:flex;justify-content:space-around;align-items:center;flex-shrink:0;padding-bottom:max(8px,env(safe-area-inset-bottom));}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:3px 6px;cursor:pointer;}
+.tab svg{width:22px;height:22px;color:rgba(255,255,255,0.62);}
+.tab.on svg{color:#fff;}
+.td{width:5px;height:5px;border-radius:50%;}
+.tab.on .td{background:#fff;}
+
+.av{border-radius:50%;flex-shrink:0;display:block;}
+
+.feed{flex:1;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.feed::-webkit-scrollbar{display:none;}
+.body-scroll{flex:1;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.body-scroll::-webkit-scrollbar{display:none;}
+
+.post{background:#FFFFFF;border-bottom:0.5px solid #EDEAE3;padding:14px 18px;}
+.ph2{display:flex;align-items:center;gap:11px;margin-bottom:10px;}
+.pm{flex:1;min-width:0;}
+.pn{font-size:14px;font-weight:700;color:#1B2333;}
+.ph3{font-size:11px;color:#767D8B;font-weight:500;}
+.pt{font-size:14px;color:#2E3646;line-height:1.55;margin-bottom:10px;font-weight:400;}
+.pi{width:100%;height:140px;background:#EDEAE3;border-radius:12px;margin-bottom:10px;display:flex;align-items:center;justify-content:center;}
+.pi svg{width:36px;height:36px;color:#D6D2C8;}
+.pa{display:flex;gap:20px;align-items:center;}
+.ab{display:flex;align-items:center;gap:6px;font-size:13px;color:#767D8B;cursor:pointer;font-weight:500;background:none;border:none;padding:0;font-family:inherit;}
+.ab svg{width:18px;height:18px;color:#767D8B;}
+.ab.lk{color:var(--acc);}
+.ab.lk svg{color:var(--acc);fill:var(--acc);}
+.btmenu{background:none;border:none;cursor:pointer;padding:4px;color:#4C5464;}
+.btmenu svg{width:18px;height:18px;color:#4C5464;}
+.spb{font-size:10px;background:color-mix(in srgb,var(--acc) 19%,transparent);color:var(--acc);padding:3px 9px;border-radius:10px;margin-left:auto;font-weight:700;}
+.spbn{width:100%;height:80px;background:color-mix(in srgb,var(--acc) 12%,transparent);border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px;border:0.5px solid color-mix(in srgb,var(--acc) 19%,transparent);padding:10px;text-align:center;}
+.spt{font-size:13px;color:var(--acc);font-weight:700;}
+.fab{position:absolute;bottom:18px;right:18px;width:52px;height:52px;background:var(--acc);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:8;box-shadow:0 4px 14px color-mix(in srgb,var(--acc) 30%,transparent);border:none;}
+.fab svg{width:24px;height:24px;color:#fff;}
+
+.srch-bar{background:#F4F2ED;padding:11px 16px;border-bottom:0.5px solid #F1EFE9;flex-shrink:0;}
+.sw{background:#F1EFE9;border-radius:24px;display:flex;align-items:center;padding:9px 14px;gap:8px;}
+.sw svg{width:16px;height:16px;color:#767D8B;flex-shrink:0;}
+.sw input{background:none;border:none;outline:none;font-size:13px;color:#1B2333;width:100%;font-weight:500;font-family:inherit;}
+.sw input::placeholder{color:#5C6474;}
+.sec-lbl{font-size:11px;color:var(--acc);font-weight:700;letter-spacing:0.5px;margin-bottom:10px;text-transform:uppercase;}
+.trend-row{display:flex;align-items:center;gap:10px;padding:11px 0;border-bottom:0.5px solid #FFFFFF;cursor:pointer;}
+.trend-row svg{width:17px;height:17px;color:var(--acc);}
+.trend-txt{font-size:13px;color:#2E3646;font-weight:600;flex:1;}
+.trend-c{font-size:11px;color:#5C6474;font-weight:500;}
+.user-row{display:flex;align-items:center;gap:12px;padding:13px 0;border-bottom:0.5px solid #FFFFFF;}
+.user-row-info{flex:1;min-width:0;}
+.user-row-name{font-size:13px;color:#1B2333;font-weight:700;}
+.user-row-sub{font-size:11px;color:#5C6474;font-weight:500;margin-top:1px;}
+.btn-follow{background:color-mix(in srgb,var(--acc) 12%,transparent);border:0.5px solid color-mix(in srgb,var(--acc) 25%,transparent);border-radius:20px;padding:6px 14px;font-size:11px;color:var(--acc);cursor:pointer;font-weight:700;font-family:inherit;}
+.btn-follow.foll{background:#F1EFE9;color:#6B7280;border-color:#D6D2C8;}
+
+.notif-head{background:linear-gradient(135deg,var(--g1),var(--g2));padding:14px 18px;flex-shrink:0;}
+.notif-t{font-size:20px;color:#fff;font-weight:800;}
+.notif-s{font-size:12px;color:rgba(255,255,255,0.8);margin-top:3px;font-weight:600;}
+.notif-sec{padding:14px 18px 4px;font-size:10px;color:var(--acc);letter-spacing:1px;font-weight:700;text-transform:uppercase;}
+.ni-item{display:flex;align-items:flex-start;gap:12px;padding:12px 18px;border-bottom:0.5px solid #FFFFFF;cursor:pointer;}
+.ni-item.unread{background:#F4F2ED;}
+.ni-ico{width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.ni-ico svg{width:18px;height:18px;}
+.ni-txt{flex:1;min-width:0;}
+.ni-m{font-size:13px;color:#3A4252;line-height:1.45;font-weight:500;}
+.ni-m b{color:#1B2333;font-weight:700;}
+.ni-ti{font-size:11px;color:#5C6474;margin-top:3px;font-weight:500;}
+.ni-dot{width:8px;height:8px;border-radius:50%;background:var(--acc);flex-shrink:0;margin-top:6px;}
+
+.prof-h{background:linear-gradient(135deg,var(--g1),var(--g2));padding:20px 18px 16px;flex-shrink:0;position:relative;}
+.prof-edit{position:absolute;top:16px;right:18px;background:rgba(255,255,255,0.22);border:none;border-radius:20px;padding:7px 14px;font-size:11px;color:#fff;cursor:pointer;font-weight:700;font-family:inherit;}
+.prof-av-wrap{margin-bottom:12px;border:3px solid rgba(255,255,255,0.4);border-radius:50%;width:72px;height:72px;overflow:hidden;}
+.prof-av-wrap svg{width:100%;height:100%;}
+.prof-n{font-size:20px;color:#fff;font-weight:800;display:flex;align-items:center;gap:7px;}
+.prof-n .vstar{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;background:#fff;border-radius:50%;}
+.prof-n .vstar svg{width:13px;height:13px;color:var(--acc);stroke-width:3;}
+.prof-hd{font-size:12px;color:rgba(255,255,255,0.85);margin-top:3px;font-weight:600;}
+.prof-co{font-size:11px;color:rgba(255,255,255,0.7);margin-top:3px;font-weight:500;}
+.prof-stats{display:flex;margin-top:14px;background:rgba(0,0,0,0.18);border-radius:14px;overflow:hidden;}
+.ps{flex:1;text-align:center;padding:11px 0;cursor:pointer;}
+.ps-n{font-size:17px;color:#fff;font-weight:800;}
+.ps-l{font-size:10px;color:rgba(255,255,255,0.65);font-weight:600;margin-top:1px;}
+.ps-d{width:0.5px;background:rgba(255,255,255,0.2);margin:9px 0;}
+.prof-tabs{display:flex;background:#FFFFFF;border-bottom:0.5px solid #EDEAE3;flex-shrink:0;}
+.pt2{flex:1;text-align:center;padding:12px 0;font-size:13px;color:#767D8B;cursor:pointer;border-bottom:2px solid transparent;font-weight:600;}
+.pt2.on{color:var(--acc);border-bottom-color:var(--acc);}
+
+.bio-sec{padding:14px 18px;border-bottom:0.5px solid #EDEAE3;}
+.bio-t{font-size:13px;color:#3A4252;line-height:1.6;font-weight:400;}
+.ptag-row{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;}
+.ptag{font-size:11px;background:#EDEAE3;border:0.5px solid #E3E0D8;border-radius:20px;padding:6px 11px;color:#6B7280;font-weight:600;}
+.info-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:0.5px solid #FFFFFF;}
+.info-row svg{width:15px;height:15px;color:var(--acc);flex-shrink:0;}
+.info-row span{font-size:12px;color:#6B7280;font-weight:500;}
+.mini-post{padding:13px 18px;border-bottom:0.5px solid #EDEAE3;cursor:pointer;}
+.mp-t{font-size:13px;color:#2E3646;line-height:1.5;font-weight:400;}
+.mp-m{font-size:11px;color:#5C6474;margin-top:6px;font-weight:500;display:flex;gap:16px;}
+.mp-m span{display:inline-flex;align-items:center;gap:4px;}
+.mp-m svg{width:12px;height:12px;}
+
+.ci-row{display:flex;align-items:center;gap:13px;padding:13px 18px;cursor:pointer;border-bottom:0.5px solid #FFFFFF;}
+.ci-row:active{background:#FFFFFF;}
+.cico{width:44px;height:44px;background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:14px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.cico svg{width:23px;height:23px;color:var(--acc);}
+.cn{font-size:14px;font-weight:700;color:#1B2333;}
+.cm{font-size:11px;color:#6B7280;margin-top:2px;font-weight:500;}
+.ci-chev svg{width:17px;height:17px;color:#D6D2C8;}
+
+.dh{background:linear-gradient(135deg,var(--g1),var(--g2));padding:12px 18px 16px;flex-shrink:0;}
+.dh-b{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.85);font-size:12px;cursor:pointer;margin-bottom:10px;font-weight:700;border:none;background:none;padding:0;font-family:inherit;}
+.dh-b svg{width:14px;height:14px;color:#fff;}
+.dh-T{font-size:19px;color:#fff;font-weight:800;line-height:1.15;display:flex;align-items:center;gap:11px;}
+.dh-Ti{width:32px;height:32px;background:rgba(255,255,255,0.22);border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.dh-Ti svg{width:18px;height:18px;color:#fff;}
+.dh-S{font-size:11px;color:rgba(255,255,255,0.78);margin-top:5px;font-weight:600;}
+.dtabs{display:flex;background:#F4F2ED;border-bottom:0.5px solid #F1EFE9;flex-shrink:0;overflow-x:auto;scrollbar-width:none;}
+.dtabs::-webkit-scrollbar{display:none;}
+.dtb{padding:12px 14px;font-size:12px;color:#767D8B;cursor:pointer;white-space:nowrap;border-bottom:2px solid transparent;flex-shrink:0;font-weight:600;}
+.dtb.on{color:var(--acc);border-bottom-color:var(--acc);}
+.dbody{flex:1;overflow-y:auto;scrollbar-width:none;padding:14px 18px 22px;-webkit-overflow-scrolling:touch;}
+.dbody::-webkit-scrollbar{display:none;}
+.sl{font-size:11px;color:var(--acc);font-weight:700;letter-spacing:0.5px;margin:16px 0 10px;text-transform:uppercase;}
+.sl:first-child{margin-top:0;}
+.sg{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+.sc2{background:#FFFFFF;border-radius:14px;padding:12px 14px;border:0.5px solid #F1EFE9;}
+.sv{font-size:18px;font-weight:800;color:var(--acc);line-height:1.1;}
+.sv-s{font-size:10px;color:#6B7280;margin-top:3px;font-weight:600;}
+.sv-l{font-size:10px;color:#5C6474;margin-top:3px;font-weight:500;}
+.dr{display:flex;align-items:center;gap:10px;background:#FFFFFF;border-radius:14px;padding:13px 14px;border:0.5px solid #F1EFE9;margin-bottom:8px;}
+.dr-l{font-size:13px;color:#232B3B;font-weight:600;flex:1;}
+.dr-v{font-size:13px;color:var(--acc);font-weight:800;}
+.pill{display:inline-block;background:#EDEAE3;border-radius:20px;padding:6px 13px;font-size:12px;color:#3A4252;margin:4px 4px 0 0;border:0.5px solid #E3E0D8;cursor:pointer;font-weight:600;}
+.pill.on{background:var(--acc);color:#fff;border-color:var(--acc);font-weight:700;}
+.about-c{background:#FFFFFF;border-radius:14px;padding:14px 16px;border:0.5px solid #F1EFE9;margin-bottom:8px;}
+.about-p{font-size:13px;color:#2E3646;line-height:1.6;font-weight:400;}
+.about-p strong{color:var(--acc);font-weight:700;}
+.sinopse-full{margin-top:12px;padding-top:14px;border-top:0.5px solid #E3E0D8;font-size:13px;color:#4C5464;line-height:1.65;font-weight:400;display:none;}
+.sinopse-full.on{display:block;}
+.sinopse-full p{margin-bottom:10px;}
+.sinopse-full p:last-child{margin-bottom:0;}
+.sinopse-full strong{color:var(--acc);font-weight:700;}
+.read-more{background:none;border:none;color:var(--acc);font-size:12px;font-weight:700;cursor:pointer;padding:0;margin-top:12px;display:inline-flex;align-items:center;gap:5px;font-family:inherit;}
+.read-more svg{width:11px;height:11px;transform:rotate(90deg);transition:transform 0.2s;}
+.read-more.on svg{transform:rotate(-90deg);}
+.area-hero{background:#FFFFFF;border-radius:14px;padding:14px 16px;border:0.5px solid #F1EFE9;margin-bottom:10px;display:flex;align-items:center;gap:14px;}
+.area-hero-pct{font-size:32px;font-weight:800;color:var(--acc);line-height:1;}
+.area-hero-info{flex:1;}
+.area-hero-t{font-size:13px;color:#232B3B;font-weight:700;}
+.area-hero-s{font-size:11px;color:#6B7280;margin-top:2px;font-weight:500;}
+.outras-areas-hint{font-size:11px;color:#767D8B;margin-bottom:8px;font-weight:600;}
+.outras-areas{display:flex;flex-direction:column;gap:8px;}
+.outra-area{background:#FFFFFF;border:0.5px solid #F1EFE9;border-radius:12px;padding:12px 14px;}
+.outra-area-h{display:flex;align-items:center;gap:10px;}
+.outra-area-pct{font-size:15px;font-weight:800;color:var(--acc);min-width:38px;}
+.outra-area-n{font-size:13px;color:#232B3B;font-weight:600;flex:1;}
+.outra-area-d{font-size:11px;color:#6B7280;margin-top:7px;line-height:1.55;font-weight:500;}
+.cr-row{cursor:pointer;}
+.cr-row.expanded{background:#F1EFE9;}
+.cr-row-chev{margin-left:6px;flex-shrink:0;display:inline-flex;align-items:center;}
+.cr-row-chev svg{width:14px;height:14px;color:#4C5464;transition:transform 0.2s;}
+.cr-row.expanded .cr-row-chev svg{transform:rotate(90deg);color:var(--acc);}
+.cargo-desc{padding:0 14px 12px;background:#F1EFE9;border-bottom:0.5px solid #EDEAE3;display:none;font-size:12px;color:#4C5464;line-height:1.65;font-weight:500;}
+.cargo-desc.on{display:block;}
+.sk-t{font-size:12px;color:var(--acc);font-weight:700;margin-bottom:6px;}
+.sk-x{font-size:12px;color:#4C5464;line-height:1.5;font-weight:500;}
+.cb{background:#FFFFFF;border-radius:14px;border:0.5px solid #F1EFE9;overflow:hidden;margin-top:8px;}
+.cr-row{display:flex;align-items:center;padding:12px 14px;border-bottom:0.5px solid #EDEAE3;gap:10px;}
+.cr-row:last-child{border-bottom:none;}
+.cp{width:36px;font-size:13px;color:var(--acc);font-weight:800;flex-shrink:0;text-align:right;}
+.cc-name{flex:1;font-size:13px;color:#232B3B;font-weight:500;min-width:0;}
+.pctb{width:100%;background:#F1EFE9;border-radius:3px;height:4px;margin-top:5px;}
+.pctf{height:4px;border-radius:3px;background:color-mix(in srgb,var(--acc) 50%,transparent);}
+.cs{font-size:11px;color:#6B7280;flex-shrink:0;font-weight:600;}
+.lv{font-size:10px;padding:3px 8px;border-radius:10px;flex-shrink:0;font-weight:700;}
+.lv-jr{background:#E4F5E9;color:#2E8B57;}
+.lv-pl{background:#FCF1D8;color:#A87708;}
+.lv-sr{background:#E9EAF7;color:#4A55A8;}
+.lv-esp{background:#2a1022;color:#D4537E;}
+.ff{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-bottom:12px;padding-bottom:2px;}
+.ff::-webkit-scrollbar{display:none;}
+.rf{font-size:11px;padding:7px 13px;border-radius:20px;border:0.5px solid #E3E0D8;color:#6B7280;cursor:pointer;white-space:nowrap;background:#FFFFFF;font-weight:700;flex-shrink:0;font-family:inherit;}
+.rf.on{background:var(--acc);color:#fff;border-color:var(--acc);}
+.fs{background:#F1EFE9;border-radius:24px;display:flex;align-items:center;padding:8px 14px;gap:8px;margin-bottom:10px;}
+.fs svg{width:14px;height:14px;color:#5C6474;}
+.fs input{background:none;border:none;outline:none;font-size:12px;color:#1B2333;width:100%;font-weight:500;font-family:inherit;}
+.fs input::placeholder{color:#4C5464;}
+.fcount{font-size:11px;color:#767D8B;margin-bottom:10px;font-weight:600;}
+.fc{background:#FFFFFF;border-radius:14px;padding:13px 14px;border:0.5px solid #F1EFE9;margin-bottom:8px;}
+.fct{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px;}
+.fcm{flex:1;min-width:0;}
+.fcn{font-size:13px;font-weight:700;color:#1B2333;}
+.fcf{font-size:11px;color:#777;margin-top:2px;font-weight:500;line-height:1.4;}
+.fcg{font-size:10px;padding:3px 9px;border-radius:10px;font-weight:700;flex-shrink:0;}
+.g-fed{background:#E4F5E9;color:#2E8B57;}
+.g-est{background:#E9EAF7;color:#4A55A8;}
+.g-priv{background:#FCF1D8;color:#A87708;}
+.fcc{display:flex;gap:7px;flex-wrap:wrap;}
+.fcb{background:#F1EFE9;border-radius:10px;padding:5px 10px;}
+.fcbl{font-size:9px;color:#767D8B;font-weight:700;text-transform:uppercase;letter-spacing:0.3px;}
+.fcbv{font-size:12px;color:var(--acc);font-weight:800;}
+.rs{background:#FFFFFF;border-radius:14px;padding:16px;border:0.5px solid #F1EFE9;margin-bottom:12px;display:flex;align-items:center;gap:18px;}
+.rsb{font-size:36px;font-weight:800;color:var(--acc);line-height:1;}
+.rs-st{display:flex;align-items:center;gap:2px;margin-top:5px;}
+.rs-st svg{width:12px;height:12px;color:var(--acc);}
+.rs-r{flex:1;}
+.rbr{display:flex;align-items:center;gap:6px;margin-bottom:4px;}
+.rbl{font-size:11px;color:#767D8B;min-width:14px;text-align:right;font-weight:700;}
+.rbw{flex:1;background:#F1EFE9;border-radius:3px;height:5px;}
+.rbf{height:5px;border-radius:3px;background:var(--acc);}
+.rbc{font-size:10px;color:#5C6474;min-width:14px;font-weight:600;}
+.wb{background:#FFFFFF;border-radius:14px;padding:14px;border:0.5px solid color-mix(in srgb,var(--acc) 25%,transparent);margin-bottom:14px;}
+.wl{font-size:13px;color:var(--acc);margin-bottom:10px;font-weight:700;}
+.sr{display:flex;gap:5px;margin-bottom:10px;}
+.sb2{background:none;border:none;cursor:pointer;padding:0;color:#D6D2C8;}
+.sb2 svg{width:26px;height:26px;}
+.sb2.lit svg{color:var(--acc);}
+.wt{width:100%;background:#F1EFE9;border:0.5px solid #E3E0D8;border-radius:10px;color:#2E3646;font-size:13px;padding:10px 12px;font-family:inherit;resize:none;height:68px;line-height:1.5;font-weight:400;outline:none;}
+.wt::placeholder{color:#4C5464;}
+.wf{display:flex;align-items:center;justify-content:space-between;margin-top:10px;}
+.wp{background:var(--acc);color:#fff;border:none;border-radius:24px;padding:8px 18px;font-size:12px;cursor:pointer;font-weight:800;font-family:inherit;}
+.rev{background:#FFFFFF;border-radius:14px;padding:14px;border:0.5px solid #F1EFE9;margin-bottom:8px;position:relative;}
+.rev-h{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.rev-info{flex:1;min-width:0;}
+.rev-n{font-size:13px;font-weight:700;color:#1B2333;display:flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.rev-r{font-size:11px;color:#767D8B;font-weight:500;margin-top:2px;}
+.rev-st{display:flex;align-items:center;gap:2px;flex-shrink:0;}
+.rev-st svg{width:12px;height:12px;color:var(--acc);}
+.rev-t{font-size:12px;color:#525A6A;line-height:1.55;font-weight:400;}
+.vb{font-size:9px;background:#E4F5E9;color:#2E8B57;padding:2px 7px;border-radius:8px;display:inline-block;font-weight:700;}
+
+.qa-filters{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:11px 16px 6px;background:#F4F2ED;border-bottom:0.5px solid #F1EFE9;flex-shrink:0;}
+.qa-filters::-webkit-scrollbar{display:none;}
+.q-card{background:#FFFFFF;border-bottom:0.5px solid #EDEAE3;padding:14px 18px;cursor:pointer;}
+.q-card:active{background:#F1EFE9;}
+.q-top{display:flex;align-items:center;gap:8px;margin-bottom:9px;flex-wrap:wrap;}
+.q-tag{font-size:10px;background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);padding:3px 9px;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;gap:5px;}
+.q-tag svg{width:11px;height:11px;color:var(--acc);}
+.q-disc{font-size:10px;color:#6B7280;font-weight:600;}
+.q-time{font-size:10px;color:#5C6474;margin-left:auto;font-weight:500;}
+.q-asker{display:flex;align-items:center;gap:9px;margin-bottom:8px;}
+.q-aname{font-size:12px;color:#4C5464;font-weight:600;}
+.q-text{font-size:13px;color:#232B3B;line-height:1.5;font-weight:500;margin-bottom:10px;}
+.q-stats{display:flex;gap:14px;align-items:center;font-size:11px;color:#767D8B;font-weight:600;}
+.q-stats span{display:inline-flex;align-items:center;gap:4px;}
+.q-stats svg{width:13px;height:13px;color:#767D8B;}
+.q-resolved{margin-left:auto;font-size:9px;background:#E4F5E9;color:#2E8B57;padding:3px 8px;border-radius:8px;font-weight:700;display:inline-flex;align-items:center;gap:3px;}
+.q-resolved svg{width:10px;height:10px;color:#2E8B57;}
+
+.q-det-head{background:linear-gradient(135deg,var(--g1),var(--g2));padding:12px 18px 14px;flex-shrink:0;}
+.q-det-back{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.85);font-size:12px;cursor:pointer;margin-bottom:10px;font-weight:700;background:none;border:none;padding:0;font-family:inherit;}
+.q-det-back svg{width:14px;height:14px;color:#fff;}
+.q-det-tags{display:flex;gap:6px;margin-bottom:9px;flex-wrap:wrap;}
+.q-det-tag{font-size:10px;background:rgba(255,255,255,0.2);color:#fff;padding:3px 9px;border-radius:8px;font-weight:700;}
+.q-det-title{font-size:16px;color:#fff;font-weight:800;line-height:1.3;}
+.q-det-meta{font-size:11px;color:rgba(255,255,255,0.7);margin-top:6px;font-weight:600;}
+.q-det-body{flex:1;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.q-det-body::-webkit-scrollbar{display:none;}
+.q-question{padding:14px 18px;border-bottom:0.5px solid #EDEAE3;background:#FFFFFF;}
+.q-question-t{font-size:14px;color:#2E3646;line-height:1.6;font-weight:400;}
+.ans-list{padding:8px 0 12px;}
+.ans-sec{padding:14px 18px 8px;font-size:11px;color:var(--acc);letter-spacing:0.5px;font-weight:700;text-transform:uppercase;}
+.ans{padding:13px 18px;border-bottom:0.5px solid #FFFFFF;}
+.ans-head{display:flex;align-items:center;gap:10px;margin-bottom:9px;}
+.ans-n{font-size:12px;color:#1B2333;font-weight:700;display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;}
+.ans-r{font-size:10px;color:#767D8B;font-weight:500;margin-top:1px;}
+.ans-t{font-size:13px;color:#3A4252;line-height:1.55;font-weight:400;margin-bottom:9px;}
+.ans-acts{display:flex;gap:16px;font-size:11px;color:#767D8B;font-weight:600;}
+.ans-acts span{display:inline-flex;align-items:center;gap:5px;cursor:pointer;}
+.ans-acts svg{width:14px;height:14px;color:#767D8B;}
+.ans-acts span.helpful{color:#2E8B57;}
+.ans-acts span.helpful svg{color:#2E8B57;}
+.ans-input{background:#FFFFFF;border-top:0.5px solid #E3E0D8;padding:11px 16px;display:flex;gap:9px;align-items:center;flex-shrink:0;}
+.ans-input textarea{flex:1;background:#F1EFE9;border:0.5px solid #E3E0D8;border-radius:18px;color:#2E3646;font-size:13px;padding:9px 13px;font-family:inherit;resize:none;height:36px;font-weight:500;outline:none;}
+.ans-input textarea:focus{border-color:var(--acc);}
+.ans-input button{background:var(--acc);color:#fff;border:none;border-radius:50%;width:36px;height:36px;cursor:pointer;flex-shrink:0;display:flex;align-items:center;justify-content:center;}
+.ans-input button svg{width:15px;height:15px;color:#fff;}
+
+.ov{position:absolute;inset:0;background:#FAF9F6;z-index:20;display:flex;flex-direction:column;}
+.co-h{padding:13px 18px;border-bottom:0.5px solid #EDEAE3;display:flex;align-items:center;justify-content:space-between;}
+.co-c{color:var(--acc);font-size:13px;cursor:pointer;font-weight:700;background:none;border:none;padding:0;font-family:inherit;}
+.co-t{font-size:15px;color:#1B2333;font-weight:800;}
+.co-p{background:var(--acc);color:#fff;border:none;border-radius:20px;padding:8px 20px;font-size:12px;cursor:pointer;font-weight:800;font-family:inherit;}
+.co-b{padding:16px 18px;flex:1;overflow-y:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;}
+.co-b::-webkit-scrollbar{display:none;}
+.co-r{display:flex;gap:13px;align-items:flex-start;}
+.co-ta{flex:1;background:none;border:none;outline:none;font-size:15px;color:#2E3646;resize:none;height:130px;font-family:inherit;line-height:1.55;font-weight:400;}
+.co-ta::placeholder{color:#4C5464;}
+.co-cnt{text-align:right;font-size:11px;color:#4C5464;margin-top:6px;font-weight:600;}
+.co-tb{display:flex;gap:22px;padding:14px 18px;border-top:0.5px solid #EDEAE3;}
+.co-tb svg{width:22px;height:22px;color:var(--acc);cursor:pointer;}
+.co-field{margin-bottom:14px;}
+.co-fl{font-size:11px;color:var(--acc);font-weight:700;letter-spacing:0.4px;text-transform:uppercase;margin-bottom:7px;}
+.co-fs{width:100%;background:#FFFFFF;border:0.5px solid #E3E0D8;border-radius:10px;color:#2E3646;font-size:14px;padding:11px 13px;font-family:inherit;font-weight:500;outline:none;}
+.co-fs:focus{border-color:color-mix(in srgb,var(--acc) 50%,transparent);}
+.co-ta-q{width:100%;background:#FFFFFF;border:0.5px solid #E3E0D8;border-radius:10px;color:#2E3646;font-size:14px;padding:11px 13px;font-family:inherit;resize:none;height:110px;line-height:1.5;font-weight:400;outline:none;}
+.co-ta-q::placeholder{color:#4C5464;}
+.co-ta-q:focus{border-color:color-mix(in srgb,var(--acc) 50%,transparent);}
+.co-notice{background:#E4F5E9;border:0.5px solid #BFE3CA;border-radius:12px;padding:12px 14px;margin-top:10px;display:flex;gap:10px;align-items:flex-start;}
+.co-notice-ic svg{width:18px;height:18px;color:#2E8B57;margin-top:1px;flex-shrink:0;}
+.co-notice-d{font-size:11px;color:#7ea482;font-weight:500;line-height:1.5;flex:1;}
+.co-notice-d b{color:#2E8B57;font-weight:700;}
+
+.mw{position:absolute;inset:0;background:rgba(0,0,0,0.78);display:flex;align-items:flex-end;z-index:30;}
+.ms{background:#FFFFFF;border-radius:22px 22px 0 0;width:100%;padding:20px 18px;padding-bottom:max(20px,env(safe-area-inset-bottom));}
+.mt{font-size:15px;color:#1B2333;margin-bottom:14px;text-align:center;font-weight:800;}
+.mo{display:flex;align-items:center;gap:13px;padding:13px 0;border-bottom:0.5px solid #F1EFE9;cursor:pointer;}
+.mo:last-of-type{border-bottom:none;}
+.mo svg{width:19px;height:19px;color:#E24B4A;flex-shrink:0;}
+.mo span{font-size:13px;color:#2E3646;font-weight:500;}
+.mc{width:100%;background:#F1EFE9;border:none;color:#1B2333;border-radius:14px;padding:13px;font-size:13px;cursor:pointer;margin-top:12px;font-weight:700;font-family:inherit;}
+
+.toast{position:absolute;bottom:90px;left:50%;transform:translateX(-50%);background:#E3E0D8;color:#1B2333;font-size:12px;padding:10px 20px;border-radius:24px;white-space:nowrap;opacity:0;transition:opacity 0.3s;pointer-events:none;z-index:50;font-weight:700;max-width:90%;}
+.toast.on{opacity:1;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;}
+.empty{text-align:center;padding:60px 24px;color:#767D8B;font-size:13px;font-weight:600;line-height:1.5;}
+
+/* Contexto curso/faculdade no Comunicados */
+.comm-ctx{background:color-mix(in srgb,var(--acc) 9%,transparent);border-bottom:0.5px solid color-mix(in srgb,var(--acc) 15%,transparent);padding:9px 18px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;flex-shrink:0;}
+.comm-ctx-info{display:flex;align-items:center;gap:6px;}
+.comm-ctx-curso{font-size:12px;color:var(--acc);font-weight:700;}
+.comm-ctx-sep{font-size:12px;color:#4C5464;font-weight:400;}
+.comm-ctx-fac{font-size:12px;color:#5C6474;font-weight:600;}
+.comm-ctx-chev svg{width:14px;height:14px;color:#5C6474;}
+
+/* Aba Professores bloqueada */
+.dtb-lock{color:#3A86FF80 !important;}
+.dtb-lock.on{color:#3A86FF !important;border-bottom-color:#3A86FF !important;}
+
+/* Detalhe da faculdade dentro do Ponto de Partida */
+.fac-detail{background:#FFFFFF;position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;overflow:hidden;}
+.fac-detail-h{background:linear-gradient(135deg,var(--g1),var(--g2));padding:13px 18px 16px;flex-shrink:0;}
+.fac-detail-back{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.85);font-size:12px;cursor:pointer;margin-bottom:10px;font-weight:700;background:none;border:none;padding:0;font-family:inherit;}
+.fac-detail-back svg{width:14px;height:14px;color:#fff;}
+.fac-detail-name{font-size:20px;color:#fff;font-weight:800;line-height:1.2;}
+.fac-detail-sub{font-size:11px;color:rgba(255,255,255,0.75);margin-top:4px;font-weight:600;}
+.fac-detail-body{flex:1;overflow-y:auto;scrollbar-width:none;padding:16px 18px 24px;}
+.fac-detail-body::-webkit-scrollbar{display:none;}
+.fac-tag-row{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;}
+.fac-tag{font-size:10px;padding:4px 10px;border-radius:10px;font-weight:700;}
+.fac-tag.fed{background:#E4F5E9;color:#2E8B57;}
+.fac-tag.est{background:#E9EAF7;color:#4A55A8;}
+.fac-tag.priv{background:#FCF1D8;color:#A87708;}
+.fac-tag.sisu{background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc);}
+.fac-diff-item{background:#FFFFFF;border-radius:14px;padding:14px 16px;margin-bottom:10px;border:0.5px solid #F1EFE9;}
+.fac-diff-ico{font-size:18px;margin-bottom:6px;}
+.fac-diff-t{font-size:13px;color:#1B2333;font-weight:700;margin-bottom:4px;}
+.fac-diff-d{font-size:12px;color:#5C6474;line-height:1.55;font-weight:400;}
+.fac-turno-row{background:#FFFFFF;border-radius:12px;padding:12px 14px;margin-bottom:8px;border:0.5px solid #F1EFE9;}
+.fac-turno-t{font-size:12px;color:var(--acc);font-weight:700;margin-bottom:3px;}
+.fac-turno-d{font-size:11px;color:#6B7280;font-weight:500;}
+
+/* Dúvidas do curso no Ponto de Partida */
+.cd-ask{background:#FFFFFF;border:0.5px solid color-mix(in srgb,var(--acc) 25%,transparent);border-radius:14px;padding:14px;margin-bottom:12px;}
+.cd-ask-t{font-size:13px;color:var(--acc);font-weight:700;margin-bottom:8px;}
+.cd-ask-inp{width:100%;background:#FAF9F6;border:0.5px solid #E3E0D8;border-radius:10px;color:#2E3646;font-size:13px;padding:10px 12px;font-family:inherit;resize:none;height:72px;line-height:1.5;outline:none;}
+.cd-ask-inp:focus{border-color:color-mix(in srgb,var(--acc) 50%,transparent);}
+.cd-ask-footer{display:flex;align-items:center;justify-content:space-between;margin-top:9px;}
+.cd-ask-hint{font-size:10px;color:#767D8B;font-weight:600;}
+.cd-ask-btn{background:var(--acc);color:#fff;border:none;border-radius:20px;padding:8px 18px;font-size:11px;cursor:pointer;font-weight:800;font-family:inherit;}
+.cd-q{background:#FFFFFF;border-radius:12px;padding:13px 14px;margin-bottom:8px;border:0.5px solid #F1EFE9;}
+.cd-q-top{display:flex;align-items:center;gap:9px;margin-bottom:7px;}
+.cd-q-txt{font-size:13px;color:#2E3646;line-height:1.5;font-weight:500;margin-bottom:8px;}
+.cd-q-meta{font-size:11px;color:#5C6474;display:flex;gap:12px;font-weight:500;}
+.cd-q-meta span{display:inline-flex;align-items:center;gap:4px;}
+.cd-q-meta svg{width:12px;height:12px;}
+.cd-q-res{margin-top:10px;background:#FAF9F6;border-radius:10px;padding:10px 12px;border-left:2px solid var(--acc);}
+.cd-q-res-n{font-size:11px;color:var(--acc);font-weight:700;margin-bottom:4px;display:flex;align-items:center;gap:5px;}
+.cd-q-res-n .vb{font-size:9px;}
+.cd-q-res-t{font-size:12px;color:#c0c0c0;line-height:1.5;}
+
+/* Professores (bloqueado) */
+.prof-lock{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 24px;text-align:center;}
+.prof-lock-ico{width:56px;height:56px;background:#3A86FF15;border-radius:50%;display:flex;align-items:center;justify-content:center;margin-bottom:16px;}
+.prof-lock-ico svg{width:26px;height:26px;color:#3A86FF;}
+.prof-lock-t{font-size:16px;color:#1B2333;font-weight:800;margin-bottom:8px;}
+.prof-lock-s{font-size:12px;color:#767D8B;line-height:1.6;font-weight:500;margin-bottom:20px;}
+.prof-lock-btn{background:#3A86FF;color:#fff;border:none;border-radius:14px;padding:12px 28px;font-size:13px;cursor:pointer;font-weight:800;font-family:inherit;}
+.prof-aviso{background:#FFFFFF;border-radius:14px;padding:14px 16px;margin-bottom:10px;border:0.5px solid #F1EFE9;border-left:3px solid #3A86FF;}
+.prof-aviso-curso{font-size:10px;color:#3A86FF;font-weight:700;margin-bottom:4px;text-transform:uppercase;letter-spacing:0.4px;}
+.prof-aviso-t{font-size:13px;color:#1B2333;font-weight:700;margin-bottom:4px;}
+.prof-aviso-d{font-size:12px;color:#5C6474;line-height:1.5;font-weight:400;}
+.prof-aviso-meta{font-size:10px;color:#5C6474;margin-top:7px;font-weight:600;}
+.comm-filter-bar{background:#FFFFFF;padding:10px 16px;border-bottom:0.5px solid #EDEAE3;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex-shrink:0;}
+.comm-filter-bar::-webkit-scrollbar{display:none;}
+
+/* Badge de só matriculados no post */
+.mat-badge{font-size:10px;background:#3A86FF20;color:#3A86FF;padding:3px 9px;border-radius:10px;margin-left:auto;font-weight:700;display:inline-flex;align-items:center;gap:4px;}
+.mat-badge svg{width:11px;height:11px;}
+
+/* Toggle matrícula no criar post */
+.co-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:12px 0;border-top:0.5px solid #EDEAE3;margin-top:8px;}
+.co-toggle-lbl{font-size:12px;color:#5C6474;font-weight:600;display:flex;align-items:center;gap:7px;}
+.co-toggle-lbl svg{width:14px;height:14px;color:#3A86FF;}
+.co-toggle{position:relative;width:40px;height:22px;cursor:pointer;}
+.co-toggle input{opacity:0;width:0;height:0;position:absolute;}
+.co-toggle-slider{position:absolute;inset:0;background:#E3E0D8;border-radius:11px;transition:background 0.2s;}
+.co-toggle-slider:before{content:'';position:absolute;width:16px;height:16px;left:3px;top:3px;background:#6B7280;border-radius:50%;transition:transform 0.2s,background 0.2s;}
+.co-toggle input:checked+.co-toggle-slider{background:#3A86FF30;}
+.co-toggle input:checked+.co-toggle-slider:before{transform:translateX(18px);background:#3A86FF;}
+
+/* Alerta banner de notificação importante */
+.alert-banner{position:absolute;top:0;left:0;right:0;z-index:40;background:#E24B4A;padding:13px 18px 13px 16px;display:flex;align-items:center;gap:11px;transform:translateY(-100%);transition:transform 0.35s cubic-bezier(.22,.61,.36,1);box-shadow:0 4px 20px rgba(226,75,74,0.4);}
+.alert-banner.show{transform:translateY(0);}
+.alert-banner-ic{width:30px;height:30px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.alert-banner-ic svg{width:16px;height:16px;color:#fff;}
+.alert-banner-txt{flex:1;min-width:0;}
+.alert-banner-t{font-size:13px;color:#fff;font-weight:800;line-height:1.2;}
+.alert-banner-s{font-size:11px;color:rgba(255,255,255,0.8);margin-top:2px;font-weight:600;}
+.alert-banner-close{background:none;border:none;color:rgba(255,255,255,0.7);cursor:pointer;padding:4px;font-size:18px;line-height:1;font-weight:700;flex-shrink:0;}
+.notif-badge{position:absolute;top:-3px;right:-3px;width:16px;height:16px;background:#E24B4A;border-radius:50%;font-size:9px;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--acc);}
+.tab-notif-wrap{position:relative;display:flex;align-items:center;justify-content:center;}
+
+/* Modal matrícula */
+.mat-modal{position:absolute;inset:0;background:rgba(0,0,0,0.82);display:flex;align-items:flex-end;z-index:35;}
+.mat-sheet{background:#FFFFFF;border-radius:22px 22px 0 0;width:100%;padding:24px 20px;padding-bottom:max(24px,env(safe-area-inset-bottom));}
+.mat-t{font-size:16px;color:#1B2333;font-weight:800;margin-bottom:6px;}
+.mat-s{font-size:12px;color:#6B7280;font-weight:500;margin-bottom:18px;line-height:1.5;}
+.mat-inp{width:100%;background:#FFFFFF;border:0.5px solid #E3E0D8;border-radius:12px;color:#1B2333;font-size:15px;padding:13px 15px;font-family:inherit;font-weight:600;outline:none;letter-spacing:1px;}
+.mat-inp:focus{border-color:#3A86FF80;}
+.mat-btn{width:100%;background:#3A86FF;color:#fff;border:none;border-radius:14px;padding:14px;font-size:14px;cursor:pointer;font-weight:800;font-family:inherit;margin-top:14px;}
+.mat-skip{width:100%;background:none;border:none;color:#5C6474;font-size:12px;cursor:pointer;font-weight:600;font-family:inherit;margin-top:10px;padding:8px;}
+
+/* ============ ABA PESQUISA (LINC-style) ============ */
+.pq-h{background:linear-gradient(135deg,var(--g1),var(--g2));padding:14px 18px 16px;flex-shrink:0;}
+.pq-h-lbl{font-size:10px;color:rgba(255,255,255,0.72);letter-spacing:1.4px;font-weight:700;text-transform:uppercase;margin-bottom:4px;font-family:'Geist Mono','SFMono-Regular',monospace;}
+.pq-h-t{font-size:19px;color:#fff;font-weight:800;letter-spacing:-0.4px;line-height:1.2;}
+.pq-h-s{font-size:11.5px;color:rgba(255,255,255,0.8);margin-top:5px;font-weight:500;line-height:1.45;}
+.pq-body{flex:1;overflow-y:auto;padding:16px 18px 20px;}
+.pq-step{font-size:10px;color:var(--acc);letter-spacing:1.2px;font-weight:800;text-transform:uppercase;margin-bottom:9px;font-family:'Geist Mono','SFMono-Regular',monospace;}
+.pq-card{background:#FFFFFF;border:1px solid #E7E4DC;border-radius:14px;padding:14px;margin-bottom:14px;box-shadow:0 1px 2px rgba(27,35,51,0.04);}
+.pq-lbl{font-size:12px;color:#d8d8d8;font-weight:700;margin-bottom:9px;display:block;}
+.pq-sel{width:100%;background:#F1EFE9;border:0.5px solid #DDD9D0;border-radius:10px;color:#1B2333;font-size:13px;padding:11px 12px;font-family:inherit;font-weight:600;outline:none;appearance:none;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='3'><polyline points='6 9 12 15 18 9'/></svg>");background-repeat:no-repeat;background-position:right 12px center;}
+.pq-sel:focus{border-color:var(--acc);}
+.pq-chips{display:flex;flex-wrap:wrap;gap:7px;}
+.pq-chip{font-size:11px;padding:7px 13px;border-radius:20px;border:0.5px solid #DDD9D0;background:#F1EFE9;color:#6B7280;cursor:pointer;font-weight:700;font-family:inherit;transition:all .12s;}
+.pq-chip.on{background:var(--acc);border-color:var(--acc);color:#fff;}
+.pq-hint{font-size:10.5px;color:#8B919E;margin-top:8px;font-weight:500;line-height:1.4;}
+.pq-go{width:100%;background:var(--acc);color:#fff;border:none;border-radius:12px;padding:14px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:2px;box-shadow:0 3px 12px color-mix(in srgb,var(--acc) 26%,transparent);}
+.pq-go:disabled{background:#E3E0D8;color:#5a5a5a;box-shadow:none;cursor:default;}
+.pq-resumo{background:color-mix(in srgb,var(--acc) 9%,transparent);border:0.5px solid color-mix(in srgb,var(--acc) 25%,transparent);border-radius:12px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;}
+.pq-resumo-t{font-size:11px;color:var(--acc);font-weight:700;line-height:1.5;}
+.pq-resumo-b{font-size:10.5px;color:var(--acc);background:color-mix(in srgb,var(--acc) 15%,transparent);border:none;border-radius:14px;padding:6px 12px;font-weight:800;cursor:pointer;font-family:inherit;flex-shrink:0;}
+.pq-segs{display:flex;gap:0;border-bottom:0.5px solid #E8E5DE;margin-bottom:14px;flex-shrink:0;}
+.pq-seg{flex:1;text-align:center;padding:10px 0;font-size:12.5px;color:#787F8D;font-weight:700;cursor:pointer;border-bottom:2px solid transparent;}
+.pq-seg.on{color:var(--acc);border-bottom-color:var(--acc);}
+.pq-count{font-size:11px;color:#787F8D;font-weight:600;margin-bottom:12px;}
+.pq-count b{color:#3A4252;font-weight:800;}
+/* card de vaga */
+.vg{background:#FFFFFF;border:1px solid #E7E4DC;box-shadow:0 1px 2px rgba(27,35,51,0.04);border-radius:14px;padding:13px 14px;margin-bottom:11px;cursor:pointer;}
+.vg-top{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:9px;}
+.vg-area{font-size:10px;background:var(--acc)22;color:var(--acc);padding:4px 10px;border-radius:14px;font-weight:700;}
+.vg-tipo{font-size:10px;padding:4px 10px;border-radius:14px;font-weight:700;display:inline-flex;align-items:center;gap:4px;}
+.vg-tipo.bolsa{background:#E4F5E9;color:#1F9D55;border:0.5px solid #A8DDBC;}
+.vg-tipo.vol{background:#E8E5DE;color:#6B7280;border:0.5px solid #D6D2C8;}
+.vg-tipo svg{width:10px;height:10px;}
+.vg-match{margin-left:auto;font-size:12px;font-weight:800;color:var(--acc);font-family:'Geist Mono','SFMono-Regular',monospace;}
+.vg-t{font-size:14px;color:#1B2333;font-weight:800;line-height:1.3;margin-bottom:7px;letter-spacing:-0.2px;}
+.vg-lab{display:flex;align-items:center;gap:6px;font-size:11.5px;color:#6B7280;font-weight:600;margin-bottom:8px;}
+.vg-lab svg{width:13px;height:13px;color:#8B919E;flex-shrink:0;}
+.vg-lab b{color:#525A6A;font-weight:800;font-family:'Geist Mono','SFMono-Regular',monospace;font-size:11px;}
+.vg-meta{display:flex;align-items:center;gap:13px;flex-wrap:wrap;font-size:11px;color:#787F8D;font-weight:600;}
+.vg-meta span{display:flex;align-items:center;gap:5px;}
+.vg-meta svg{width:12px;height:12px;color:#8B919E;}
+.vg-bar{height:3px;border-radius:3px;background:#242424;margin-top:10px;overflow:hidden;}
+.vg-bar i{display:block;height:100%;background:var(--acc);border-radius:3px;}
+/* card de laboratorio */
+
+
+
+
+.lb{background:#FFFFFF;border:1px solid #E7E4DC;border-radius:14px;margin-bottom:11px;overflow:hidden;box-shadow:0 1px 2px rgba(27,35,51,0.05);}
+.lb-ban{height:56px;padding:0 14px;display:flex;align-items:center;justify-content:space-between;}
+.lb-ban-sig{font-size:12px;color:rgba(255,255,255,0.95);font-weight:600;letter-spacing:1.8px;font-family:'Geist Mono','SFMono-Regular',monospace;}
+.lb-ban svg{width:22px;height:22px;color:rgba(255,255,255,0.9);}
+.lb-in{padding:13px 14px;}
+.lb-t{font-size:13.5px;color:#1B2333;font-weight:800;line-height:1.25;letter-spacing:-0.2px;}
+.lb-inst{font-size:11px;color:#787F8D;font-weight:600;margin-top:3px;}
+.lb-prof{font-size:11.5px;color:#a8a8a8;font-weight:700;margin-bottom:8px;}
+.lb-tags{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:9px;}
+.lb-tag{font-size:10px;background:#232323;color:#8e8e8e;padding:4px 9px;border-radius:12px;font-weight:700;}
+.lb-foot{display:flex;align-items:center;justify-content:space-between;font-size:10.5px;color:#8B919E;font-weight:600;padding-top:9px;border-top:0.5px solid #E8E5DE;}
+.lb-vg{color:#1F9D55;font-weight:800;}
+.lb-vg.zero{color:#8B919E;}
+/* detalhe da vaga */
+.vd-hero{height:104px;background:linear-gradient(135deg,#6B8DD1,#7363AF);padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between;flex-shrink:0;}
+.vd-hero-top{display:flex;align-items:flex-start;justify-content:space-between;}
+.vd-back{display:flex;align-items:center;gap:6px;color:rgba(255,255,255,0.9);font-size:12px;cursor:pointer;font-weight:700;background:none;border:none;padding:0;font-family:inherit;}
+.vd-back svg{width:14px;height:14px;}
+.vd-sig{font-size:12px;color:rgba(255,255,255,0.92);font-weight:600;letter-spacing:1.6px;font-family:'Geist Mono','SFMono-Regular',monospace;}
+.vd-hero svg.vd-flask{width:26px;height:26px;color:rgba(255,255,255,0.85);}
+.vd-body{flex:1;overflow-y:auto;padding:14px 18px 20px;}
+.vd-t{font-size:18px;color:#f2f2f2;font-weight:800;line-height:1.25;letter-spacing:-0.4px;margin:10px 0 8px;}
+.vd-prof{font-size:13px;color:#2E3646;font-weight:800;}
+.vd-lab{font-size:12px;color:var(--acc);font-weight:600;margin-top:4px;}
+.vd-sec{background:#FFFFFF;border:1px solid #E7E4DC;box-shadow:0 1px 2px rgba(27,35,51,0.04);border-radius:14px;padding:14px;margin-top:13px;}
+.vd-sec-t{font-size:12.5px;color:#1B2333;font-weight:800;margin-bottom:9px;display:flex;align-items:center;gap:7px;}
+.vd-sec-t svg{width:14px;height:14px;color:var(--acc);}
+.vd-p{font-size:12.5px;color:#a5a5a5;line-height:1.65;font-weight:500;}
+.vd-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:0.5px solid #232323;}
+.vd-row:last-child{border-bottom:none;}
+.vd-row-l{display:flex;align-items:center;gap:8px;font-size:12px;color:#6B7280;font-weight:600;}
+.vd-row-l svg{width:14px;height:14px;color:#8B919E;}
+.vd-row-v{font-size:12px;color:#232B3B;font-weight:800;text-align:right;}
+.vd-req{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:#a5a5a5;font-weight:500;line-height:1.5;margin-bottom:7px;}
+.vd-req svg{width:13px;height:13px;color:#1F9D55;flex-shrink:0;margin-top:2px;}
+.vd-cta{width:100%;background:var(--acc);color:#fff;border:none;border-radius:12px;padding:14px;font-size:13.5px;font-weight:800;cursor:pointer;font-family:inherit;margin-top:14px;box-shadow:0 3px 12px color-mix(in srgb,var(--acc) 26%,transparent);}
+.pq-empty{text-align:center;padding:40px 20px;color:#8B919E;font-size:12.5px;font-weight:600;line-height:1.6;}
+
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute;" aria-hidden="true">
+<defs>
+<clipPath id="cc"><circle cx="20" cy="20" r="20"/></clipPath>
+
+<symbol id="logo" viewBox="0 0 120 120">
+<circle cx="60" cy="60" r="58" fill="#D9DEEA"/>
+<circle cx="60" cy="60" r="54" fill="#FFFFFF"/>
+<path d="M26 58C26 32,50 22,76 30L73 22L92 24L88 42L82 35C60 28,32 36,32 58Z" fill="var(--acc,var(--acc))"/>
+<path d="M94 62C94 88,70 98,44 90L47 98L28 96L32 78L38 85C60 92,88 84,88 62Z" fill="var(--acc,var(--acc))"/>
+<circle cx="44" cy="64" r="13" fill="#FFFFFF" stroke="var(--acc,var(--acc))" stroke-width="4.5"/>
+<circle cx="76" cy="64" r="13" fill="#FFFFFF" stroke="var(--acc,var(--acc))" stroke-width="4.5"/>
+<path d="M55 62Q60 58 65 62" fill="none" stroke="var(--acc,var(--acc))" stroke-width="3.5" stroke-linecap="round"/>
+</symbol>
+
+<symbol id="a-le" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#FFD8C8"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#E8B89A"/><circle cx="20" cy="22" r="8.5" fill="#E8B89A"/><path d="M12 22Q12 12 20 12Q28 12 28 22L28 17Q20 14 12 17Z" fill="#5C3825"/><circle cx="17.5" cy="22" r="0.8" fill="#1A0A04"/><circle cx="22.5" cy="22" r="0.8" fill="#1A0A04"/><path d="M18 25Q20 26 22 25" stroke="#9A5840" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-be" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#D6E5F0"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#F0CBA8"/><path d="M11 28Q11 12 20 12Q29 12 29 28L29 32L26 32L26 22Q25 19 20 19Q15 19 14 22L14 32L11 32Z" fill="#0F0805"/><circle cx="20" cy="21" r="8" fill="#F0CBA8"/><circle cx="17.5" cy="21" r="0.8" fill="#1A0A04"/><circle cx="22.5" cy="21" r="0.8" fill="#1A0A04"/><path d="M18 24Q20 25 22 24" stroke="#A06850" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-ti" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#D6F0E0"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#C49575"/><circle cx="20" cy="22" r="8.5" fill="#C49575"/><path d="M12 19Q12 12 20 12Q28 12 28 19Q24 16 20 16Q16 16 12 19Z" fill="#2E1A10"/><circle cx="17.5" cy="22" r="2.6" fill="none" stroke="#1A0F08" stroke-width="0.8"/><circle cx="22.5" cy="22" r="2.6" fill="none" stroke="#1A0F08" stroke-width="0.8"/><line x1="20.1" y1="22" x2="19.9" y2="22" stroke="#1A0F08" stroke-width="0.8"/><circle cx="17.5" cy="22" r="0.6" fill="#1A0A04"/><circle cx="22.5" cy="22" r="0.6" fill="#1A0A04"/><path d="M18.5 25.5Q20 26.3 21.5 25.5" stroke="#7C4A35" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-ju" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#F0E6D6"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#F4D5BD"/><path d="M11 28Q11 12 20 12Q29 12 29 28L29 31L27 31L27 22Q26 19 20 19Q14 19 13 22L13 31L11 31Z" fill="#C9A06B"/><circle cx="20" cy="21" r="8" fill="#F4D5BD"/><circle cx="17.5" cy="21" r="0.8" fill="#3D2415"/><circle cx="22.5" cy="21" r="0.8" fill="#3D2415"/><path d="M18 24Q20 25 22 24" stroke="#A06850" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-an" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#FFDFD2"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#A8825C"/><g fill="#0F0805"><circle cx="13" cy="17" r="2.5"/><circle cx="16" cy="13.5" r="2.5"/><circle cx="20" cy="12.5" r="2.5"/><circle cx="24" cy="13.5" r="2.5"/><circle cx="27" cy="17" r="2.5"/><circle cx="12" cy="20" r="2.4"/><circle cx="28" cy="20" r="2.4"/><circle cx="12" cy="23" r="2"/><circle cx="28" cy="23" r="2"/></g><circle cx="20" cy="22" r="7.5" fill="#A8825C"/><circle cx="17.5" cy="22" r="0.8" fill="#0F0805"/><circle cx="22.5" cy="22" r="0.8" fill="#0F0805"/><path d="M18 25Q20 26 22 25" stroke="#6B4226" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-ra" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#E0D6F0"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#D49B7C"/><circle cx="20" cy="22" r="8.5" fill="#D49B7C"/><path d="M12 19Q12 12 20 12Q28 12 28 19L28 16Q24 14 20 14Q16 14 12 16Z" fill="#3D2415"/><path d="M14 26Q14 30 20 30Q26 30 26 26Q26 28 20 28Q14 28 14 26Z" fill="#3D2415"/><circle cx="17.5" cy="22" r="0.8" fill="#1A0A04"/><circle cx="22.5" cy="22" r="0.8" fill="#1A0A04"/></g></symbol>
+<symbol id="a-ca" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#FFE7D6"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#F0CBA8"/><path d="M11 25Q11 12 20 12Q29 12 29 25L29 23Q26 21 20 21Q14 21 11 23Z" fill="#7A3A1F"/><circle cx="20" cy="22" r="8.5" fill="#F0CBA8"/><circle cx="17.5" cy="22" r="0.8" fill="#3D2415"/><circle cx="22.5" cy="22" r="0.8" fill="#3D2415"/><path d="M18 25Q20 26 22 25" stroke="#A06850" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-pa" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#D6F0F0"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#E8B89A"/><g fill="#5C3825"><circle cx="11.5" cy="18" r="3"/><circle cx="13" cy="14" r="2.8"/><circle cx="17" cy="12" r="2.8"/><circle cx="21" cy="11.5" r="2.8"/><circle cx="25" cy="12.5" r="2.8"/><circle cx="28" cy="15" r="2.8"/><circle cx="29" cy="19" r="2.8"/><circle cx="10" cy="22" r="2.5"/><circle cx="30.5" cy="22" r="2.5"/></g><circle cx="20" cy="22" r="7.5" fill="#E8B89A"/><circle cx="17.5" cy="22" r="0.8" fill="#1A0A04"/><circle cx="22.5" cy="22" r="0.8" fill="#1A0A04"/><path d="M18 25Q20 26 22 25" stroke="#9A5840" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-vi" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#F0D6E5"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#F4D5BD"/><circle cx="20" cy="22" r="8.5" fill="#F4D5BD"/><path d="M11 23Q11 12 20 12Q29 12 29 23L28 19Q24 21 20 19Q17 21 13 20Z" fill="#1A0A04"/><circle cx="17.5" cy="22.5" r="0.8" fill="#1A0A04"/><circle cx="22.5" cy="22.5" r="0.8" fill="#1A0A04"/><path d="M18 25.5Q20 26.5 22 25.5" stroke="#A06850" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-ga" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#D6F0E5"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#8B5E3F"/><circle cx="20" cy="22" r="8.5" fill="#8B5E3F"/><path d="M12 18Q12 12 20 12Q28 12 28 18Q24 15.5 20 15.5Q16 15.5 12 18Z" fill="#080302"/><circle cx="17.5" cy="22" r="0.8" fill="#1A0A04"/><circle cx="22.5" cy="22" r="0.8" fill="#1A0A04"/><path d="M18 25Q20 26 22 25" stroke="#5C3825" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-he" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#F0E0D6"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#E8B89A"/><circle cx="20" cy="22" r="8.5" fill="#E8B89A"/><path d="M12 18Q12 12 20 12Q28 12 28 18Q24 15.5 20 15.5Q16 15.5 12 18Z" fill="#6B4226"/><circle cx="17.5" cy="22" r="2.6" fill="none" stroke="#1A0F08" stroke-width="0.8"/><circle cx="22.5" cy="22" r="2.6" fill="none" stroke="#1A0F08" stroke-width="0.8"/><line x1="20.1" y1="22" x2="19.9" y2="22" stroke="#1A0F08" stroke-width="0.8"/><circle cx="17.5" cy="22" r="0.6" fill="#1A0A04"/><circle cx="22.5" cy="22" r="0.6" fill="#1A0A04"/><path d="M18.5 25.5Q20 26.2 21.5 25.5" stroke="#9A5840" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+<symbol id="a-is" viewBox="0 0 40 40"><g clip-path="url(#cc)"><rect width="40" height="40" fill="#FFE0D6"/><ellipse cx="20" cy="42" rx="13" ry="9" fill="#D4A574"/><path d="M11 28Q11 12 20 12Q29 12 29 28L29 32L27 32L27 22Q26 19 20 19Q14 19 13 22L13 32L11 32Z" fill="#3D2415"/><circle cx="20" cy="21" r="8" fill="#D4A574"/><circle cx="17.5" cy="21" r="0.8" fill="#1A0A04"/><circle cx="22.5" cy="21" r="0.8" fill="#1A0A04"/><path d="M18 24Q20 25 22 24" stroke="#5C3825" stroke-width="0.7" fill="none" stroke-linecap="round"/></g></symbol>
+
+<symbol id="ic-mec" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.121 2.121 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></symbol>
+<symbol id="ic-cc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></symbol>
+<symbol id="ic-flask" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6.5L4.5 19a2 2 0 0 0 1.7 3h11.6a2 2 0 0 0 1.7-3L14 9.5V3"/><path d="M7.5 15h9"/></symbol>
+<symbol id="ic-money" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M14.5 9.5c0-1-1.1-1.5-2.5-1.5s-2.5.5-2.5 1.5S10.5 11 12 11.5s2.5 1 2.5 2-1.1 1.5-2.5 1.5-2.5-.5-2.5-1.5"/></symbol>
+<symbol id="ic-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></symbol>
+<symbol id="ic-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="ic-lines" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h11M4 18h7"/></symbol>
+<symbol id="ic-users2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2"/><circle cx="9.5" cy="7" r="3.5"/><path d="M20 20v-2a4 4 0 0 0-3-3.8"/><path d="M16 3.2a4 4 0 0 1 0 7.6"/></symbol>
+<symbol id="ic-cap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 4 2 9l10 5 10-5Z"/><path d="M6 11.5V16c0 1.4 2.7 2.5 6 2.5s6-1.1 6-2.5v-4.5"/></symbol>
+<symbol id="ic-mappin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 5.5-8 12-8 12s-8-6.5-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="ic-adm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></symbol>
+<symbol id="ic-med" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 3v6a4 4 0 008 0V3"/><path d="M4 3h2M10 3h2"/><path d="M8 13v3a5 5 0 0010 0v-2"/><circle cx="18" cy="11" r="2"/></symbol>
+<symbol id="ic-dir" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M5 21h14M5 8l-3 8h6zM19 8l-3 8h6zM5 8c3 0 4-1 7-2 3 1 4 2 7 2"/></symbol>
+<symbol id="ic-civil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/><circle cx="9" cy="7" r="0.5" fill="currentColor"/><circle cx="13" cy="7" r="0.5" fill="currentColor"/><circle cx="9" cy="11" r="0.5" fill="currentColor"/><circle cx="13" cy="11" r="0.5" fill="currentColor"/><circle cx="9" cy="15" r="0.5" fill="currentColor"/><circle cx="13" cy="15" r="0.5" fill="currentColor"/></symbol>
+<symbol id="ic-psi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a3 3 0 00-3-3 3 3 0 00-3 3v.5a2.5 2.5 0 00-2 4 2.5 2.5 0 002 4 2.5 2.5 0 002.5 2.5v.5a3 3 0 003 3 3 3 0 003-3v-.5a2.5 2.5 0 002.5-2.5 2.5 2.5 0 002-4 2.5 2.5 0 00-2-4V5a3 3 0 00-3-3 3 3 0 00-3 3z"/><path d="M12 5v14"/></symbol>
+
+<symbol id="ic-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12l9-9 9 9"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+<symbol id="ic-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+<symbol id="ic-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+<symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></symbol>
+<symbol id="ic-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0"/></symbol>
+<symbol id="ic-user" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0116 0v1"/></symbol>
+
+<symbol id="ic-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="ic-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M12 19l-7-7 7-7"/></symbol>
+<symbol id="ic-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+<symbol id="ic-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l8.84 8.84 8.84-8.84a5.5 5.5 0 000-7.78z"/></symbol>
+<symbol id="ic-heart-f" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l8.84 8.84 8.84-8.84a5.5 5.5 0 000-7.78z"/></symbol>
+<symbol id="ic-msg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 01-.9 3.8 8.5 8.5 0 01-7.6 4.7 8.38 8.38 0 01-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 01-.9-3.8 8.5 8.5 0 014.7-7.6 8.38 8.38 0 013.8-.9h.5a8.48 8.48 0 018 8v.5z"/></symbol>
+<symbol id="ic-repeat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/><polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/></symbol>
+<symbol id="ic-share" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></symbol>
+<symbol id="ic-dots" viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="12" cy="5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="19" r="1.7"/></symbol>
+<symbol id="ic-trend" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></symbol>
+<symbol id="ic-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+<symbol id="ic-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+<symbol id="ic-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></symbol>
+<symbol id="ic-school" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></symbol>
+<symbol id="ic-brief" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v16"/></symbol>
+<symbol id="ic-lang" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></symbol>
+<symbol id="ic-photo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></symbol>
+<symbol id="ic-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></symbol>
+<symbol id="ic-smile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></symbol>
+<symbol id="ic-hash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" y1="9" x2="20" y2="9"/><line x1="4" y1="15" x2="20" y2="15"/><line x1="10" y1="3" x2="8" y2="21"/><line x1="16" y1="3" x2="14" y2="21"/></symbol>
+<symbol id="ic-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></symbol>
+<symbol id="ic-thumb" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 22V11"/><path d="M7 11l5-9 1 0a3 3 0 013 3v4h5a2 2 0 012 2v2l-3 7H7"/></symbol>
+<symbol id="ic-alert" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></symbol>
+<symbol id="ic-ban" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="4.93" y1="4.93" x2="19.07" y2="19.07"/></symbol>
+<symbol id="ic-spy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="14" r="4"/><circle cx="17" cy="14" r="4"/><path d="M11 14a2 2 0 014 0"/><path d="M3 10l4-3 4 3M13 10l4-3 4 3"/></symbol>
+<symbol id="ic-trash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2"/></symbol>
+<symbol id="ic-star" viewBox="0 0 24 24" fill="currentColor" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="ic-star-o" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></symbol>
+<symbol id="ic-bellring" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1112 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 004 0M4 2C2.8 3.7 2 5.7 2 8M22 8c0-2.3-.8-4.3-2-6"/></symbol>
+<symbol id="ic-userplus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="7" r="4"/><path d="M1 21v-1a7 7 0 0116 0v1"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="22" y1="11" x2="16" y2="11"/></symbol>
+<symbol id="ic-wifi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0"/><circle cx="12" cy="20" r="0.5" fill="currentColor"/></symbol>
+<symbol id="ic-batt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="6" width="18" height="12" rx="2"/><line x1="23" y1="13" x2="23" y2="11"/><rect x="3" y="8" width="11" height="8" rx="1" fill="currentColor"/></symbol>
+<symbol id="ic-msg2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></symbol>
+<symbol id="ic-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></symbol>
+<symbol id="ic-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></symbol>
+<symbol id="ic-id" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/><path d="M6 15h4M14 15h4"/></symbol>
+</defs>
+</svg>
+
+<!-- Alerta banner de notificação importante -->
+<div class="alert-banner" id="alertBanner">
+<div class="alert-banner-ic"><svg><use href="#ic-alert"/></svg></div>
+<div class="alert-banner-txt">
+<div class="alert-banner-t" id="alertTitle">Prazo de matrícula</div>
+<div class="alert-banner-s" id="alertSub">Rematrícula 2026.2 encerra hoje às 18h · UFRJ</div>
+</div>
+<button class="alert-banner-close" onclick="closeAlert()">✕</button>
+</div>
+
+<!-- Modal de matrícula -->
+<div class="mat-modal hidden" id="matModal">
+<div class="mat-sheet">
+<div class="mat-t">Verificar matrícula</div>
+<div class="mat-s">Insira seu número de matrícula para acessar comunicados exclusivos e publicar posts restritos a alunos da sua instituição.</div>
+<input class="mat-inp" id="matInput" type="text" placeholder="Ex: 123456789" maxlength="12"/>
+<button class="mat-btn" onclick="confirmMatricula()">Verificar e liberar acesso</button>
+<button class="mat-skip" onclick="closeMatModal()">Agora não</button>
+</div>
+</div>
+
+<h1 class="sr-only">CDFoco — Rede social universitária</h1>
+
+<div class="ph">
+<div class="sb"><span>9:41</span><span class="sb-right"><svg><use href="#ic-wifi"/></svg><svg><use href="#ic-batt"/></svg></span></div>
+<div class="sc" id="sc">
+
+<div id="scrFeed" class="scr">
+<div class="tn"><svg class="lh" viewBox="0 0 120 120"><use href="#logo"/></svg><div class="tnt"><div class="tnb">CDFoco</div><div class="tnT">Comunicados</div></div><svg class="icw" onclick="showToast('Configurações em breve')"><use href="#ic-settings"/></svg></div>
+<div class="comm-ctx" id="commCtx" onclick="showToast('Alterar curso/faculdade em breve')">
+<div class="comm-ctx-info"><span class="comm-ctx-curso" id="ctxCurso">Eng. Mecânica</span><span class="comm-ctx-sep">·</span><span class="comm-ctx-fac" id="ctxFac">UFRJ IPOLI</span></div>
+<span class="comm-ctx-chev"><svg><use href="#ic-chev"/></svg></span>
+</div>
+<div class="comm-filter-bar" id="commFilterBar"></div>
+<div class="feed" id="feedList"></div>
+<button class="fab" onclick="openCreate()"><svg><use href="#ic-plus"/></svg></button>
+</div>
+
+<div id="scrSearch" class="scr hidden">
+<div class="tn"><svg class="lh" viewBox="0 0 120 120"><use href="#logo"/></svg><div class="tnt"><div class="tnb">CDFoco</div><div class="tnT">Buscar</div></div></div>
+<div class="srch-bar"><div class="sw"><svg><use href="#ic-search"/></svg><input type="text" placeholder="Buscar posts, pessoas, tópicos…"/></div></div>
+<div class="body-scroll" style="padding:14px 18px 22px;">
+<div class="sec-lbl">Em alta agora</div>
+<div id="trendList"></div>
+<div class="sec-lbl" style="margin-top:20px;">Pessoas sugeridas</div>
+<div id="usersSugg"></div>
+</div>
+</div>
+
+<div id="scrPonto" class="scr hidden">
+<div id="pListView" class="scr">
+<div class="tn"><svg class="lh" viewBox="0 0 120 120"><use href="#logo"/></svg><div class="tnt"><div class="tnb">CDFoco</div><div class="tnT">Ponto de Partida</div></div></div>
+<div class="srch-bar"><div class="sw"><svg><use href="#ic-search"/></svg><input type="text" placeholder="Que curso você quer descobrir?" oninput="filterCourses(this.value)"/></div></div>
+<div class="body-scroll" id="courseList" style="padding-bottom:22px;"></div>
+</div>
+<div id="pDetailView" class="scr hidden">
+<div class="dh">
+<button class="dh-b" onclick="backToList()"><svg><use href="#ic-back"/></svg> Ponto de Partida</button>
+<div class="dh-T"><span class="dh-Ti"><svg id="dIcon"><use href="#ic-mec"/></svg></span><span id="dT"></span></div>
+<div class="dh-S" id="dS"></div>
+</div>
+<div class="dtabs" id="dtabs">
+<div class="dtb on" onclick="showTab(0,this)">Geral</div>
+<div class="dtb" onclick="showTab(1,this)">Mercado</div>
+<div class="dtb" onclick="showTab(2,this)">Faculdades</div>
+<div class="dtb" onclick="showTab(3,this)">O que estuda</div>
+<div class="dtb" onclick="showTab(4,this)">Avaliações</div>
+<div class="dtb" onclick="showTab(5,this)">Dúvidas</div>
+</div>
+<div class="dbody" id="dBody"></div>
+<!-- Detalhe de faculdade (sobreposição) -->
+<div class="fac-detail hidden" id="facDetail">
+<div class="fac-detail-h">
+<button class="fac-detail-back" onclick="closeFacDetail()"><svg><use href="#ic-back"/></svg> Faculdades</button>
+<div class="fac-detail-name" id="facDetailName"></div>
+<div class="fac-detail-sub" id="facDetailSub"></div>
+</div>
+<div class="fac-detail-body" id="facDetailBody"></div>
+</div>
+</div>
+</div>
+
+
+
+<!-- ================= ABA PESQUISA / INICIAÇÃO CIENTÍFICA ================= -->
+<div id="scrPesquisa" class="scr hidden">
+
+  <!-- ETAPA 1: perfil -->
+  <div id="pqPerfil" class="scr">
+    <div class="pq-h">
+      <div class="pq-h-lbl">Oportunidades</div>
+      <div class="pq-h-t">Iniciação científica</div>
+      <div class="pq-h-s">Monte seu perfil em 30 segundos e veja só as vagas que combinam com você.</div>
+    </div>
+    <div class="pq-body">
+      <div class="pq-step">01 · Instituição</div>
+      <div class="pq-card">
+        <label class="pq-lbl">Onde você estuda</label>
+        <select class="pq-sel" id="pqIes">
+          <option value="">Selecione a instituição</option>
+          <option value="UFRJ Macaé">UFRJ · Instituto Politécnico de Macaé</option>
+          <option value="UFRJ Fundão">UFRJ · Cidade Universitária (Fundão)</option>
+          <option value="UFRJ Praia Vermelha">UFRJ · Campus Praia Vermelha</option>
+        </select>
+        <label class="pq-lbl" style="margin-top:13px;">Seu curso</label>
+        <select class="pq-sel" id="pqCurso">
+          <option value="">Selecione o curso</option>
+          <option>Engenharia Mecânica</option>
+          <option>Engenharia Civil</option>
+          <option>Engenharia de Produção</option>
+          <option>Ciência da Computação</option>
+          <option>Química</option>
+          <option>Biomedicina</option>
+          <option>Ciências Biológicas</option>
+          <option>Farmácia</option>
+          <option>Medicina</option>
+          <option>Nutrição</option>
+        </select>
+        <label class="pq-lbl" style="margin-top:13px;">Período atual</label>
+        <select class="pq-sel" id="pqPeriodo">
+          <option value="0">Selecione</option>
+          <option value="1">1º período</option><option value="2">2º período</option>
+          <option value="3">3º período</option><option value="4">4º período</option>
+          <option value="5">5º período</option><option value="6">6º período</option>
+          <option value="7">7º período</option><option value="8">8º ou mais</option>
+        </select>
+      </div>
+
+      <div class="pq-step">02 · Áreas de afinidade</div>
+      <div class="pq-card">
+        <label class="pq-lbl">Escolha até 3 áreas</label>
+        <div class="pq-chips" id="pqAreas"></div>
+        <div class="pq-hint">Usamos suas áreas para calcular a compatibilidade com cada projeto.</div>
+      </div>
+
+      <div class="pq-step">03 · Interesses e habilidades</div>
+      <div class="pq-card">
+        <label class="pq-lbl">O que você já sabe ou quer aprender</label>
+        <div class="pq-chips" id="pqSkills"></div>
+      </div>
+
+      <div class="pq-step">04 · Disponibilidade</div>
+      <div class="pq-card">
+        <label class="pq-lbl">Carga horária semanal</label>
+        <div class="pq-chips" id="pqHoras"></div>
+        <label class="pq-lbl" style="margin-top:14px;">Bolsa</label>
+        <div class="pq-chips" id="pqBolsa"></div>
+        <div class="pq-hint">Vagas voluntárias contam igual no histórico acadêmico e costumam ter menos concorrência.</div>
+      </div>
+
+      <button class="pq-go" id="pqBtn" onclick="pqBuscar()" disabled>Ver projetos compatíveis</button>
+    </div>
+  </div>
+
+  <!-- ETAPA 2: resultados -->
+  <div id="pqLista" class="scr hidden">
+    <div class="pq-h">
+      <div class="pq-h-lbl">Oportunidades</div>
+      <div class="pq-h-t" id="pqListaT">Vagas de iniciação científica</div>
+      <div class="pq-h-s" id="pqListaS">Ranqueadas pelo seu perfil.</div>
+    </div>
+    <div class="pq-body">
+      <div class="pq-resumo">
+        <div class="pq-resumo-t" id="pqResumo"></div>
+        <button class="pq-resumo-b" onclick="pqVoltarPerfil()">Editar</button>
+      </div>
+      <div class="pq-segs">
+        <div class="pq-seg on" id="pqSeg0" onclick="pqSeg(0)">Vagas</div>
+        <div class="pq-seg" id="pqSeg1" onclick="pqSeg(1)">Laboratórios</div>
+      </div>
+      <div class="pq-count" id="pqCount"></div>
+      <div id="pqResultados"></div>
+    </div>
+  </div>
+
+  <!-- ETAPA 3: detalhe da vaga -->
+  <div id="pqDetalhe" class="scr hidden">
+    <div class="vd-hero">
+      <div class="vd-hero-top">
+        <button class="vd-back" onclick="pqVoltarLista()"><svg><use href="#ic-back"/></svg>Voltar para vagas</button>
+        <svg class="vd-flask"><use href="#ic-flask"/></svg>
+      </div>
+      <div class="vd-sig" id="vdSig"></div>
+    </div>
+    <div class="vd-body" id="vdBody"></div>
+  </div>
+
+</div>
+
+<div id="scrNotif" class="scr hidden">
+<div class="notif-head"><div class="notif-t">Notificações</div><div class="notif-s">5 novas hoje</div></div>
+<div class="body-scroll" id="notifList"></div>
+</div>
+
+<div id="scrProfile" class="scr hidden">
+<div class="prof-h">
+<button class="prof-edit" onclick="showToast('Edição de perfil em breve')">Editar perfil</button>
+<div class="prof-av-wrap"><svg viewBox="0 0 40 40"><use href="#a-le"/></svg></div>
+<div class="prof-n">Leticia Marques <span class="vstar"><svg><use href="#ic-check"/></svg></span></div>
+<div class="prof-hd">@leticia.eng · UFRJ IPOLI, Macaé</div>
+<div class="prof-co">Engenharia Mecânica · 3º período</div>
+<div class="prof-stats">
+<div class="ps"><div class="ps-n">47</div><div class="ps-l">posts</div></div>
+<div class="ps-d"></div>
+<div class="ps"><div class="ps-n">312</div><div class="ps-l">seguidores</div></div>
+<div class="ps-d"></div>
+<div class="ps"><div class="ps-n">198</div><div class="ps-l">seguindo</div></div>
+</div>
+</div>
+<div class="prof-tabs">
+<div class="pt2 on" onclick="profTab(0,this)">Posts</div>
+<div class="pt2" onclick="profTab(1,this)">Sobre</div>
+<div class="pt2" onclick="profTab(2,this)">Avaliações</div>
+</div>
+<div class="body-scroll" id="profBody" style="padding-bottom:18px;"></div>
+</div>
+
+<div class="ov hidden" id="createOv">
+<div class="co-h"><button class="co-c" onclick="closeCreate()">Cancelar</button><span class="co-t">Novo post</span><button class="co-p" onclick="publishPost()">Publicar</button></div>
+<div class="co-b">
+<div class="co-r"><svg class="av" width="40" height="40" viewBox="0 0 40 40"><use href="#a-le"/></svg><textarea class="co-ta" id="coTa" placeholder="O que está acontecendo no campus?" maxlength="350" oninput="updCount()"></textarea></div>
+<div class="co-cnt"><span id="coC">0</span>/350</div>
+</div>
+<div class="co-tb"><svg onclick="showToast('Mídia em breve')"><use href="#ic-photo"/></svg><svg onclick="showToast('Mídia em breve')"><use href="#ic-video"/></svg><svg onclick="showToast('Localização em breve')"><use href="#ic-pin"/></svg><svg onclick="showToast('Emojis em breve')"><use href="#ic-smile"/></svg><svg onclick="showToast('Hashtags em breve')"><use href="#ic-hash"/></svg></div>
+<div class="co-toggle-row" style="margin:0 18px;">
+<span class="co-toggle-lbl"><svg><use href="#ic-lock"/></svg>Visível só para matriculados</span>
+<label class="co-toggle"><input type="checkbox" id="soMatriculados"/><span class="co-toggle-slider"></span></label>
+</div>
+</div>
+
+
+
+<div class="mw hidden" id="repModal">
+<div class="ms">
+<div class="mt">Denunciar</div>
+<div class="mo" onclick="doReport('Foge do tema universitário')"><svg><use href="#ic-alert"/></svg><span>Foge do tema universitário</span></div>
+<div class="mo" onclick="doReport('Conteúdo ofensivo')"><svg><use href="#ic-ban"/></svg><span>Conteúdo ofensivo</span></div>
+<div class="mo" onclick="doReport('Informação falsa')"><svg><use href="#ic-spy"/></svg><span>Informação falsa</span></div>
+<div class="mo" onclick="doReport('Spam ou propaganda')"><svg><use href="#ic-trash"/></svg><span>Spam ou propaganda</span></div>
+<button class="mc" onclick="closeReport()">Cancelar</button>
+</div>
+</div>
+
+<div class="toast" id="toast"></div>
+</div>
+
+<script>
+const U={
+ lm:{nome:'Leticia Marques',handle:'@leticia.eng',av:'a-le',role:'3º período · UFRJ IPOLI'},
+ be:{nome:'Beatriz Souza',handle:'@beasouza',av:'a-be',role:'4º período · CC UFRJ'},
+ ti:{nome:'Tiago Mendes',handle:'@tiagomendes',av:'a-ti',role:'5º período · Direito USP'},
+ ju:{nome:'Camila Almeida',handle:'@camilaalmd',av:'a-ju',role:'6º período · Mecânica USP'},
+ an:{nome:'Ana Carolina Nunes',handle:'@anacarol',av:'a-an',role:'Residente · Medicina UFRJ'},
+ ra:{nome:'Rafael Mendes',handle:'@rafamendes',av:'a-ra',role:'Veterano · 5º período Mecânica'},
+ ca:{nome:'Carolina Nunes',handle:'@carolnuness',av:'a-ca',role:'1º período · Medicina UFRJ'},
+ pa:{nome:'Paula Cardoso',handle:'@paulacardoso',av:'a-pa',role:'2º período · Mecânica IPOLI'},
+ vi:{nome:'Valentina Lima',handle:'@valentinalima',av:'a-vi',role:'3º período · Civil UERJ'},
+ ga:{nome:'Gabriel Santos',handle:'@gabrielsantos',av:'a-ga',role:'1º período · CC UFRJ'},
+ he:{nome:'Henrique Moreira',handle:'@henriquem',av:'a-he',role:'3º período · CC UERJ'},
+ is:{nome:'Isabela Dantas',handle:'@isadantas',av:'a-is',role:'8º período · Direito UERJ'},
+};
+const courseNames={mec:'Eng. Mecânica',cc:'Ciência da Computação',adm:'Administração',med:'Medicina',dir:'Direito',civil:'Eng. Civil',psi:'Psicologia'};
+const courses={
+ mec:{ico:'ic-mec',name:'Engenharia Mecânica',cm:'5 anos · alta dificuldade'},
+ cc:{ico:'ic-cc',name:'Ciência da Computação',cm:'4 anos · alta dificuldade'},
+ adm:{ico:'ic-adm',name:'Administração',cm:'4 anos · média'},
+ med:{ico:'ic-med',name:'Medicina',cm:'6 anos + residência'},
+ dir:{ico:'ic-dir',name:'Direito',cm:'5 anos · média-alta'},
+ civil:{ico:'ic-civil',name:'Engenharia Civil',cm:'5 anos · alta'},
+ psi:{ico:'ic-psi',name:'Psicologia',cm:'5 anos · média'},
+};
+
+const av=(id,sz)=>`<svg class="av" width="${sz}" height="${sz}" viewBox="0 0 40 40"><use href="#${id}"/></svg>`;
+const icn=(id)=>`<svg><use href="#${id}"/></svg>`;
+
+const courseQuestions={
+ mec:[
+  {u:U.pa,time:'há 2 dias',text:'Vale a pena fazer mestrado logo após a graduação em mecânica, ou é melhor ir pro mercado primeiro?',ans:{u:U.ra,text:'Depende do que quer. Se quer O&G e indústria, vai pro mercado — a experiência prática vale mais que o mestrado nos primeiros anos. Se quer pesquisa, academia ou P&D (CENPES, SENAI), o mestrado abre portas que o mercado não abre. A maioria vai pro mercado e volta pro mestrado depois de 3–5 anos, com mais clareza e geralmente bolsa da empresa.'}},
+  {u:U.vi,time:'há 5 dias',text:'Como é o mercado de O&G pra recém-formado? Vale mudar pra Macaé?',ans:{u:U.ra,text:'O mercado de O&G em Macaé é muito bom pra mecânica. A Petrobras, Shell e fornecedoras contratam bastante trainee e júnior. O custo de vida é mais baixo que o Rio e SP, e o salário é acima da média — júnior em empresa de serviços começa em R$6–8k. Se você tiver inglês e não tiver medo de trabalhar em campo ou plataforma, vale muito a pena.'}},
+  {u:U.lm,time:'há 1 semana',text:'Preciso aprender SolidWorks por conta própria ou a faculdade ensina bem?',ans:null},
+ ],
+ cc:[
+  {u:U.ga,time:'há 1 dia',text:'Compensa criar projetos open source ainda na graduação ou é perda de tempo?',ans:{u:U.be,text:'Compensa muito. Contribuição em open source mostra código real pra recrutadores — e código fala mais que currículo. GitHub com projetos próprios ou PRs aceitos em repos conhecidos já diferencia muito. Não precisa ser nada gigante: um lib útil, um bot, um CLI. O que importa é mostrar que você entrega código que outras pessoas conseguem ler e usar.'}},
+  {u:U.he,time:'há 3 dias',text:'Quanto tempo leva pra conseguir estágio em tech sendo da computação?',ans:{u:U.be,text:'Se você tem um projeto pessoal no GitHub e passou pelas disciplinas de algoritmos e programação orientada a objetos, consegue estágio no 2º ou 3º período. Nubank, iFood, Mercado Livre e consultorias de tech têm programas específicos pra quem está no início. O diferencial é o portfólio técnico, não a nota.'}},
+ ],
+ med:[
+  {u:U.ca,time:'há 2 dias',text:'Como escolher a especialidade? Me identifico com várias áreas mas tenho medo de me arrepender.',ans:{u:U.an,text:'A maioria se arrepende menos do que pensa. O maior fator de satisfação a longo prazo é a rotina de trabalho, não a especialidade em si — médico que gosta de procedimentos geralmente é mais feliz em cirurgia ou intervenção; quem prefere raciocínio diagnóstico vai bem em clínica médica, neurologia ou infectologia. Testa nas eletivas do internato antes de decidir. E lembra: mudar de especialidade depois da residência é difícil mas possível.'}},
+ ],
+ dir:[
+  {u:U.ti,time:'há 3 dias',text:'Quando devo começar a estudar pra OAB? Já no 1º período?',ans:{u:U.is,text:'Começa a prestar atenção no conteúdo da OAB desde o 1º período, mas o estudo focado começa no 5º–6º período. O conteúdo da prova é exatamente o que você aprende na graduação, então não precisa estudar em paralelo — vai prestando atenção nas aulas e fazendo questões a partir do meio do curso. No último ano, 3–4 meses de estudo focado em questões já é suficiente pra passar.'}},
+ ],
+};
+
+const profAvisos={
+ mec:[
+  {disc:'Física Experimental I',t:'Aula cancelada — 30/06',d:'A aula prática de segunda-feira (30/06) está cancelada por indisponibilidade do laboratório. Reposição confirmada para 07/07, mesmo horário. Notas do último relatório estão disponíveis no SIGA.',prof:'Prof. Carlos Henrique',time:'hoje, 8h42'},
+  {disc:'Cálculo III',t:'Nota da prova P2 divulgada',d:'As notas da P2 foram lançadas no SIGA. Prazo para revisão: até 04/07 por e-mail com o número da questão contestada. Média da turma: 5,8.',prof:'Prof.ª Marina Souza',time:'ontem, 16h20'},
+  {disc:'Termodinâmica',t:'Prova P3 — data confirmada',d:'A prova P3 será aplicada em 12/07, das 13h às 16h, no Auditório B. Conteúdo: ciclos de potência, refrigeração e psicrometria. Lista de exercícios complementar disponível no Google Classroom.',prof:'Prof. Roberto Lima',time:'há 2 dias'},
+  {disc:'Resistência dos Materiais',t:'Lista de exercícios extra publicada',d:'Publiquei uma lista extra com 15 questões sobre flexão composta e torção. Link no e-class. Quem entregar até 08/07 recebe 0,5 ponto extra na P3.',prof:'Prof.ª Ana Beatriz',time:'há 3 dias'},
+ ],
+ cc:[
+  {disc:'Estruturas de Dados',t:'Prova P2 adiada',d:'A P2 foi adiada de 28/06 para 05/07 devido ao feriado. Local: Lab 302. Conteúdo inclui árvores AVL, heaps e grafos.',prof:'Prof. Marcelo Andrade',time:'hoje, 10h15'},
+  {disc:'Banco de Dados',t:'Nota do trabalho publicada',d:'Notas do Trabalho 2 (modelagem relacional) disponíveis no SIGA. Média da turma: 7,4. Grupo com nota abaixo de 5 deve agendar revisão.',prof:'Prof.ª Camila Rocha',time:'ontem, 14h30'},
+ ],
+ med:[
+  {disc:'Anatomia',t:'Monitoria extra antes da P2',d:'Haverá monitoria especial de anatomia do membro superior na sexta-feira (04/07), das 14h às 17h, no Lab de Anatomia. Vagas limitadas — confirme presença no formulário do grupo.',prof:'Monitor Pedro Alves',time:'hoje, 9h00'},
+ ],
+ dir:[
+  {disc:'Direito Constitucional',t:'Mudança no programa da P3',d:'Retiro da P3 os capítulos sobre direitos sociais (artigos 6-11). Foco nas cláusulas pétreas, controle de constitucionalidade e processo legislativo.',prof:'Prof.ª Isabela Costa',time:'há 1 dia'},
+ ],
+};
+
+const feedData=[
+ // Comunicados institucionais
+ {id:0,u:{nome:'UFRJ IPOLI Macaé',handle:'@ipoli.oficial',av:'a-le'},time:'5m',text:'📢 AVISO: Rematrícula 2026.2 encerra HOJE às 18h. Acesse o portal SIGA para confirmar suas disciplinas. Alunos que não realizarem a rematrícula serão desvinculados automaticamente.',likes:412,comments:67,reposts:203,img:false,liked:false,cat:'avisos',soMatriculados:true},
+ // Atlética
+ {id:1,u:{nome:'Atlética IPOLI — Falcões',handle:'@atletica.ipoli',av:'a-be'},time:'20m',text:'🦅 FESTA DOS FALCÕES — 12 de julho! Open bar das 22h às 00h, música ao vivo e muito rolê. Ingressos antecipados: R$25 (R$35 na hora). Link pra comprar nos stories. Só na nossa república em Macaé 🔥',likes:284,comments:89,reposts:112,img:false,liked:false,cat:'festas'},
+ // Estágio
+ {id:2,u:U.ra,time:'35m',text:'Petrobras abriu novo processo seletivo pra trainee de engenharia mecânica — vagas em Macaé, Santos e Rio. Início em agosto. Requisito: formado até dez/2026 ou em formação. Link completo no comentário 👇',likes:178,comments:54,reposts:98,img:false,liked:false,cat:'estagios'},
+ // Aula particular / monitoria
+ {id:3,u:U.pa,time:'1h',text:'Ofereço monitoria de Cálculo I e II para turmas do 1º e 2º período. Já ajudei mais de 20 alunos a passar nas provas do IPOLI. R$50/hora ou R$180/4 horas. Atendo presencial em Macaé ou online. Me chama no direct! 📐',likes:62,comments:28,reposts:14,img:false,liked:false,cat:'aulas'},
+ // Evento acadêmico
+ {id:4,u:{nome:'IPOLI — Secretaria Acadêmica',handle:'@sec.ipoli',av:'a-an'},time:'2h',text:'📅 SEMANA DE ENGENHARIA IPOLI 2026 — 21 a 25 de julho. Palestras com profissionais da Petrobras, Embraer e Shell. Minicursos de SolidWorks, Ansys e Python para engenharia. Inscrições abertas no e-class. Certificado de 20h. Não perca! 🚀',likes:203,comments:45,reposts:87,img:false,liked:false,cat:'eventos'},
+ // Post casual
+ {id:5,u:U.lm,time:'2h',text:'Alguém mais está sofrendo com o relatório de física experimental? A propagação de incertezas tá me matando 😅 Qualquer dica de quem já passou por isso ajuda demais.',likes:47,comments:12,reposts:8,img:false,liked:true},
+ // Atlética — esporte
+ {id:6,u:{nome:'Atlética IPOLI — Falcões',handle:'@atletica.ipoli',av:'a-be'},time:'3h',text:'⚽ INTERIPOLI 2026 confirmado! Datas: 19 e 20 de julho. Modalidades: futsal, vôlei, basquete e natação. Inscrições por equipe abertas até 10/07. Garanta sua vaga e represente o IPOLI! 🦅🏆',likes:156,comments:38,reposts:72,img:false,liked:false,cat:'eventos'},
+ // Achados e perdidos
+ {id:7,u:U.vi,time:'4h',text:'Achei uma carteira preta ontem no corredor do Bloco B (perto do lab de física). Tem RG e cartão dentro. Quem for o dono me chama no direct com descrição do conteúdo pra confirmar. Deixei na secretaria.',likes:38,comments:6,reposts:21,img:false,liked:false},
+ // Estágio / oportunidade
+ {id:8,u:U.he,time:'5h',text:'Empresa júnior de engenharia do IPOLI está selecionando novos membros! Não precisa ter experiência — só vontade de aprender e trabalhar em projetos reais. Inscrições até 30/06 pelo e-class. Vale muito pelo portfólio 📂',likes:91,comments:33,reposts:45,img:false,liked:false,cat:'estagios'},
+ // Notícia
+ {id:9,u:{nome:'UFRJ IPOLI Macaé',handle:'@ipoli.oficial',av:'a-le'},time:'6h',text:'📚 A biblioteca do IPOLI recebeu 80 novos exemplares do Halliday Vol. 1 e 2, Nussenzveig e Incropera. Disponíveis para empréstimo por 15 dias. Acervo atualizado no sistema da biblioteca. Corre lá! 📖',likes:124,comments:19,reposts:56,img:false,liked:false,cat:'noticias'},
+ // República / moradia
+ {id:10,u:U.ga,time:'8h',text:'Alguém precisa de vaga em república próxima ao IPOLI? Temos 1 quarto livre a partir de agosto. Casa com 4 moradores, internet fibra, dividido em 4. R$600/pessoa incluindo água e luz. Me chama! 🏠',likes:29,comments:14,reposts:8,img:false,liked:false},
+];
+const userPosts=[];
+
+let commFilter='todos';
+function buildCommFilters(){
+ const cats=[['todos','Tudo'],['professores','Professores'],['avisos','Avisos & Notícias']];
+ document.getElementById('commFilterBar').innerHTML=cats.map(([k,l])=>`<span class="rf${commFilter===k?' on':''}" onclick="setCommFilter('${k}')">${l}</span>`).join('');
+}
+function setCommFilter(k){commFilter=k;buildCommFilters();buildFeed();}
+function buildFeed(){
+ buildCommFilters();
+ const q=commFilter;
+ if(q==='professores'){
+  // Filtro Professores: mostra painel de avisos de prof, exige matrícula
+  if(!userMatricula){
+   document.getElementById('feedList').innerHTML=`<div class="prof-lock" style="padding-top:60px;"><div class="prof-lock-ico">${icn('ic-lock')}</div><div class="prof-lock-t">Área restrita a matriculados</div><div class="prof-lock-s">Cadastre seu número de matrícula para ver os comunicados dos seus professores.</div><button class="prof-lock-btn" onclick="openMatModal()">Verificar matrícula</button></div>`;
+   return;
+  }
+  // Mostra todos os avisos de professores
+  const allAvisos=Object.entries(profAvisos).flatMap(([curso,lista])=>lista.map(a=>({...a,curso})));
+  document.getElementById('feedList').innerHTML=`<div style="padding:12px 18px 4px;font-size:11px;color:#3A86FF;font-weight:700;">COMUNICADOS DOS PROFESSORES · Matrícula ${userMatricula}</div>`+allAvisos.map(a=>`<div class="post"><div class="prof-aviso" style="margin:0;border-radius:0;border:none;border-bottom:0.5px solid #EDEAE3;border-left:3px solid #3A86FF;"><div class="prof-aviso-curso">${a.disc}</div><div class="prof-aviso-t">${a.t}</div><div class="prof-aviso-d">${a.d}</div><div class="prof-aviso-meta">${a.prof} · ${a.time}</div></div></div>`).join('');
+  return;
+ }
+ const all=[...userPosts.map((p,i)=>({...p,id:1000+i})),...feedData];
+ let filtered=all;
+ if(q==='avisos')filtered=all.filter(p=>p.cat==='avisos'||p.cat==='noticias'||(!p.sp&&(p.text.toLowerCase().includes('aviso')||p.text.toLowerCase().includes('prazo')||p.text.toLowerCase().includes('rematrícula')||p.text.toLowerCase().includes('matrícula')||p.text.toLowerCase().includes('biblioteca')||p.text.toLowerCase().includes('📢')||p.text.toLowerCase().includes('📅')||p.text.toLowerCase().includes('📚'))));
+ document.getElementById('feedList').innerHTML=filtered.map(postHTML).join('');
+}
+function postHTML(p){
+ if(p.sp)return `<div class="post"><div class="ph2"><svg class="av" width="40" height="40" viewBox="0 0 120 120"><use href="#logo"/></svg><div class="pm"><div class="pn">Cursinho Elite</div><div class="ph3">${p.handle}</div></div><span class="spb">patrocinado</span></div><div class="spbn"><span class="spt">${p.text}</span></div></div>`;
+ return `<div class="post">
+  <div class="ph2">${av(p.u.av,40)}<div class="pm"><div class="pn">${p.u.nome}</div><div class="ph3">${p.u.handle} · ${p.time}</div></div>${p.soMatriculados?`<span class="mat-badge">${icn('ic-lock')}Matriculados</span>`:''}<button class="btmenu" onclick="openReport()">${icn('ic-dots')}</button></div>
+  <div class="pt">${p.text}</div>
+  ${p.img?`<div class="pi">${icn('ic-photo')}</div>`:''}
+  <div class="pa">
+   <button class="ab${p.liked?' lk':''}" onclick="toggleLike(${p.id},this)">${p.liked?icn('ic-heart-f'):icn('ic-heart')}<span>${p.likes}</span></button>
+   <button class="ab">${icn('ic-msg')}<span>${p.comments}</span></button>
+   <button class="ab">${icn('ic-repeat')}<span>${p.reposts}</span></button>
+   <button class="ab" style="margin-left:auto;">${icn('ic-share')}</button>
+  </div>
+ </div>`;
+}
+function toggleLike(id,el){
+ const all=[...feedData,...userPosts.map((p,i)=>({...p,id:1000+i}))];
+ const p=all.find(x=>x.id===id);if(!p||p.sp)return;
+ p.liked=!p.liked;p.likes=p.liked?p.likes+1:p.likes-1;
+ el.classList.toggle('lk',p.liked);
+ el.innerHTML=`${p.liked?icn('ic-heart-f'):icn('ic-heart')}<span>${p.likes}</span>`;
+}
+
+const trends=[
+ {tag:'#EngenhariaUFRJ',n:'2,4k posts'},
+ {tag:'#ProvaFinal2026',n:'1,8k posts'},
+ {tag:'#FísicaExperimental',n:'940 posts'},
+ {tag:'#RepúblicaMacaé',n:'612 posts'},
+ {tag:'#ENEM2026',n:'5,3k posts'},
+ {tag:'#EstágioPetrobras',n:'380 posts'},
+];
+const sugg=[U.be,U.ti,U.ga,U.an,U.ca];
+const following=new Set();
+
+function buildSearch(){
+ document.getElementById('trendList').innerHTML=trends.map(t=>`<div class="trend-row" onclick="showToast('Abrindo ${t.tag}')">${icn('ic-trend')}<span class="trend-txt">${t.tag}</span><span class="trend-c">${t.n}</span></div>`).join('');
+ document.getElementById('usersSugg').innerHTML=sugg.map((u,i)=>`<div class="user-row">${av(u.av,42)}<div class="user-row-info"><div class="user-row-name">${u.nome}</div><div class="user-row-sub">${u.handle} · ${u.role}</div></div><button class="btn-follow${following.has(i)?' foll':''}" onclick="toggleFollow(${i})">${following.has(i)?'Seguindo':'Seguir'}</button></div>`).join('');
+}
+function toggleFollow(i){
+ if(following.has(i)){following.delete(i);showToast('Deixou de seguir');}
+ else{following.add(i);showToast('Agora seguindo '+sugg[i].nome.split(' ')[0]);}
+ buildSearch();
+}
+
+const facs={
+ mec:[
+  {nome:'ITA',cidade:'São José dos Campos · SP',gov:'fed',nota:792,turnos:['Integral (obrigatório)'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'🏆',t:'Melhor eng. mecânica do Brasil',d:'Ranking QS e FGV consistentemente. Corpo docente formado no MIT, Caltech e ITA. Alumni em liderança na Embraer, Boeing, NASA e centros de P&D.'},
+    {ico:'✈️',t:'Polo aeroespacial',d:'São José dos Campos é a capital aeroespacial do Brasil — Embraer, Avibras, IEAv e IAE estão a poucos km. Estágios e empregos surgem naturalmente durante o curso.'},
+    {ico:'🔬',t:'Laboratórios de ponta',d:'Lab de aerodinâmica com túnel de vento supersônico, lab de propulsão, lab de materiais aeroespaciais. Infraestrutura comparável a universidades europeias.'},
+    {ico:'🤝',t:'Convênio Embraer',d:'Programa direto com a Embraer: visitas técnicas, programas de estágio exclusivos e recrutamento preferencial para formandos.'},
+   ]},
+  {nome:'USP - São Paulo',cidade:'São Paulo · SP',gov:'est',nota:752,turnos:['Integral'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🏙️',t:'Maior mercado do Brasil na porta',d:'São Paulo concentra 40% das indústrias do país. Automaker (Volkswagen, GM, Stellantis), energia (CPFL, Neoenergia) e B2B industrial — tudo num raio de 60km.'},
+    {ico:'🔧',t:'POLI-USP: infraestrutura industrial',d:'Laboratórios de manufatura, usinagem, soldagem, metrologia e ensaios de materiais acessíveis desde o 1º ano. Parceria com o IPT (Instituto de Pesquisas Tecnológicas).'},
+    {ico:'🌍',t:'Intercâmbio e duplo diploma',d:'Acordos com MIT, TU Berlin, École Polytechnique e 40+ universidades. Duplo diploma em engenharia disponível para alunos de destaque.'},
+    {ico:'💼',t:'Alumni em C-level',d:'Rede de ex-alunos em posições de liderança na Ambev, Itaú, Bosch e multinacionais. Mentoria via USPAlumni.'},
+   ]},
+  {nome:'UFRJ IPOLI',cidade:'Macaé · RJ',gov:'fed',nota:684,sisu:true,turnos:['Integral (manhã + tarde)'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'🛢️',t:'Capital do petróleo',d:'Macaé é o maior polo de O&G do país. Petrobras, Schlumberger, Halliburton, Baker Hughes e centenas de fornecedoras estão a minutos da faculdade — oportunidade única pra estágios em O&G.'},
+    {ico:'🎓',t:'Estrutura UFRJ + campus moderno',d:'IPOLI é campus novo, laboratórios equipados e corpo docente com doutorado em universidades de ponta. Diploma UFRJ com o mercado de O&G na vizinhança.'},
+    {ico:'📊',t:'Alta taxa de emprego local',d:'80%+ dos formandos ficam na região de Macaé e Norte Fluminense. Primeiro emprego em média em 5 meses após formatura — impulsionado pela demanda do setor energético.'},
+    {ico:'💰',t:'Bolsas e programas Petrobras',d:'Parcerias com Petrobras para iniciação científica, bolsas de pesquisa e programas de trainee com acesso preferencial para alunos do IPOLI.'},
+   ]},
+  {nome:'UNICAMP',cidade:'Campinas · SP',gov:'est',nota:738,turnos:['Integral'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🏭',t:'Polo tecnológico de Campinas',d:'Campinas tem a maior concentração de indústrias de alta tecnologia fora de SP capital: Bosch, Intel, Samsung, 3M e centenas de empresas de automação industrial.'},
+    {ico:'🧪',t:'P&D de referência nacional',d:'FEM-UNICAMP tem grupos de pesquisa em manufatura avançada, tribologia, dinâmica veicular e materiais. Publicações indexadas no Scopus e Web of Science.'},
+    {ico:'🚀',t:'Ecossistema de inovação',d:'Inova Unicamp facilita spin-offs e startups deep tech. Alumni fundaram empresas que captaram mais de R$ 500M em venture capital.'},
+   ]},
+  {nome:'UFMG',cidade:'Belo Horizonte · MG',gov:'fed',nota:711,sisu:true,turnos:['Integral','Noturno (parcial)'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'⛏️',t:'Mineração e siderurgia',d:'BH é centro da mineração nacional — Vale, Usiminas, Gerdau e ArcelorMittal têm operações no estado. Mecânicos formados na UFMG têm demanda altíssima nessas empresas.'},
+    {ico:'🔩',t:'DEMC referência em materiais',d:'Departamento de Materiais e Construção com linhas de pesquisa em ligas metálicas, tratamentos térmicos e materiais avançados — integrado ao ecossistema Vale e siderúrgicas.'},
+   ]},
+  {nome:'PUC-Rio',cidade:'Rio de Janeiro · RJ',gov:'priv',nota:680,mens:'R$ 4.200',turnos:['Integral','Noturno'],gov_label:'Privada',
+   diferenciais:[
+    {ico:'🛢️',t:'Acesso ao mercado RJ de O&G',d:'Rio concentra sede da Petrobras e do ecossistema O&G. PUC-Rio tem convênios com a Petrobras e laboratórios de fluidos de perfuração reconhecidos internacionalmente.'},
+    {ico:'📜',t:'Diploma valorizado no mercado',d:'PUC-Rio é bem vista por empresas multinacionais do RJ. Networking intenso via IEEE Student Branch, competições de robótica e feiras de emprego.'},
+   ]},
+ ],
+ cc:[
+  {nome:'IME-USP',cidade:'São Paulo · SP',gov:'est',nota:768,turnos:['Integral'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🧮',t:'Base matemática mais sólida do Brasil',d:'IME forma cientistas antes de programadores. Currículo pesadíssimo em álgebra, análise e probabilidade — quem aguenta sai com uma capacidade analítica excepcional.'},
+    {ico:'🌐',t:'Big techs recrutam diretamente',d:'Google, Meta, Nubank e startups de série A vão ao IME recrutar. Feira de empregos exclusiva com empresas que não visitam outros campi.'},
+    {ico:'🔬',t:'Pesquisa em IA e dados',d:'Grupos de pesquisa em ML, visão computacional e sistemas distribuídos com publicações em NeurIPS, ICML e CVPR.'},
+   ]},
+  {nome:'UFRJ',cidade:'Rio de Janeiro · RJ',gov:'fed',nota:715,sisu:true,turnos:['Integral','Noturno'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'💻',t:'Ecossistema tech do Rio',d:'Rio tem crescido como polo tech: Globo, OLX, Lojas Americanas, Loft e dezenas de startups recrutam da UFRJ. Acesso facilitado por feiras e hackathons.'},
+    {ico:'🤖',t:'PESC: pesquisa em IA',d:'Programa de Engenharia de Sistemas e Computação tem grupos de pesquisa reconhecidos em grafos, otimização e IA aplicada à saúde e energia.'},
+   ]},
+  {nome:'UNICAMP',cidade:'Campinas · SP',gov:'est',nota:751,turnos:['Integral'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🏢',t:'Vale do Silício brasileiro',d:'Campinas tem a maior concentração de empresas de tecnologia fora de SP capital. IBM, Intel, Samsung, Eldorado Institute e centenas de startups — tudo no entorno da Unicamp.'},
+    {ico:'💡',t:'IC desde o 1º semestre',d:'Programa de Iniciação Científica mais ativo do Brasil — bolsas PIBIC, FAPESP e parcerias industriais disponíveis já no primeiro ano.'},
+   ]},
+  {nome:'UFMG',cidade:'Belo Horizonte · MG',gov:'fed',nota:722,sisu:true,turnos:['Integral','Noturno'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'📈',t:'Mercado tech crescente em BH',d:'BH tem expandido seu polo tech com startups como Hotmart, Take Blip e expansão de grandes consultorias. Custo de vida menor que SP com mercado aquecido.'},
+    {ico:'🔧',t:'DCC com perfil prático',d:'Departamento de Ciência da Computação equilibra teoria e aplicação. Labs de sistemas embarcados, segurança e redes bem equipados.'},
+   ]},
+  {nome:'UFPE',cidade:'Recife · PE',gov:'fed',nota:705,sisu:true,turnos:['Integral'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'🚀',t:'Porto Digital — polo tech do Nordeste',d:'Recife tem o maior polo de TI do Nordeste. Empresas como Tempest, Virtus, Samsung e Accenture têm operações no Porto Digital, a 5 min do CIn-UFPE.'},
+    {ico:'🏆',t:'CIn referência nacional',d:'Centro de Informática da UFPE é um dos centros de pesquisa em computação mais citados do Brasil. Forte em IA, jogos e sistemas distribuídos.'},
+   ]},
+ ],
+ med:[
+  {nome:'USP',cidade:'São Paulo · SP',gov:'est',nota:812,turnos:['Integral (obrigatório)'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🏥',t:'HC-USP: maior hospital da América Latina',d:'Hospital das Clínicas tem 2.400 leitos e 500+ especialidades. Internato em ambiente de altíssima complexidade com casos únicos na América Latina.'},
+    {ico:'🔬',t:'Pesquisa clínica de ponta',d:'Fapesp financia grupos de pesquisa em oncologia, cardiologia e doenças tropicais. Publicações em Lancet, NEJM e JAMA.'},
+    {ico:'🌍',t:'Residência mais concorrida e mais completa',d:'Residências no HCFMUSP são as mais disputadas do país e abrem portas para especialidades cirúrgicas, clínicas e de subespecialização em todo o Brasil.'},
+   ]},
+  {nome:'UNICAMP',cidade:'Campinas · SP',gov:'est',nota:805,turnos:['Integral'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🧬',t:'FCM e HC-UNICAMP',d:'Hospital de Clínicas da Unicamp é referência em transplantes, oncologia e medicina fetal. Internato em hospital universitário de alta complexidade com boa relação professor-aluno.'},
+    {ico:'💊',t:'Pesquisa translacional',d:'Ligação forte entre pesquisa básica e aplicação clínica. Grupos em bioinformática, genômica e medicina de precisão com financiamento da FAPESP.'},
+   ]},
+  {nome:'UFRJ',cidade:'Rio de Janeiro · RJ',gov:'fed',nota:794,sisu:true,turnos:['Integral'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'🏥',t:'Hospital Universitário Clementino Fraga',d:'HU-UFRJ é referência no Rio para doenças infecciosas e saúde coletiva. Internato com ampla exposição a casos de saúde pública e medicina tropical.'},
+    {ico:'🤝',t:'Acesso ao sistema SUS no RJ',d:'Parcerias com a Secretaria Estadual de Saúde permitem estágios em UPAs, CAPS e hospitais públicos por todo o estado desde os primeiros períodos.'},
+   ]},
+ ],
+ dir:[
+  {nome:'USP',cidade:'São Paulo · SP',gov:'est',nota:778,turnos:['Integral','Noturno'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'⚖️',t:'Largo São Francisco — a mais tradicional',d:'Fundada em 1827, é a escola de Direito mais antiga do Brasil. Alumni incluem presidentes, ministros do STF e líderes do judiciário. Peso do diploma é incomparável.'},
+    {ico:'📚',t:'Biblioteca Virgílio de Mello Franco',d:'Acervo jurídico mais completo da América Latina. Pesquisa acadêmica de referência com publicações em revistas jurídicas internacionais.'},
+   ]},
+  {nome:'UERJ',cidade:'Rio de Janeiro · RJ',gov:'est',nota:732,turnos:['Integral','Noturno'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🏛️',t:'Referência em Direito Público',d:'UERJ é reconhecida como a melhor escola de Direito Constitucional e Administrativo do Brasil. Muitos professores são consultores legislativos e assessores de ministros.'},
+    {ico:'🤝',t:'Acesso ao fórum do Rio',d:'Localização central no Rio facilita estágios no TJRJ, MPRJ, DPE e escritórios da Zona Sul. Rede de alumni em posições-chave no judiciário carioca.'},
+   ]},
+  {nome:'UnB',cidade:'Brasília · DF',gov:'fed',nota:735,sisu:true,turnos:['Integral','Noturno'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'🏛️',t:'Capital do poder político-jurídico',d:'Brasília concentra STF, STJ, TSE, AGU, TCU, Congresso e ministérios. Estágios em órgãos federais e networking com o poder público são únicos na UnB.'},
+    {ico:'⚖️',t:'Direito Público federal como diferencial',d:'Concursos para carreira federal (AGU, PGF, Procuradoria) têm forte presença de ex-alunos da UnB. Grupos de estudo para concurso são muito ativos.'},
+   ]},
+ ],
+ adm:[
+  {nome:'FGV-EAESP',cidade:'São Paulo · SP',gov:'priv',nota:740,mens:'R$ 5.900',turnos:['Integral'],gov_label:'Privada',
+   diferenciais:[
+    {ico:'💼',t:'Porta de entrada para finanças e consultoria',d:'MBB (McKinsey, BCG, Bain) e bancos de investimento (BTG, Itaú BBA, Goldman) recrutam majoritariamente na EAESP. Programa de entrevistas técnicas desde o 2º ano.'},
+    {ico:'🌍',t:'Parceria com HEC Paris e Wharton',d:'Intercâmbio estruturado com as melhores escolas de negócios do mundo. Double degree disponível para alunos do top 10% da turma.'},
+    {ico:'🤝',t:'Alumni network imbatível',d:'Rede de ex-alunos em C-level das 200 maiores empresas do Brasil. Mentoria formal via FGV Alumni.'},
+   ]},
+  {nome:'USP',cidade:'São Paulo · SP',gov:'est',nota:712,turnos:['Integral'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🏛️',t:'FEA-USP: referência acadêmica',d:'Faculdade de Economia, Administração e Contabilidade é a melhor pública em ADM do Brasil. Pesquisa em finanças comportamentais, marketing quantitativo e estratégia.'},
+    {ico:'💰',t:'Custo zero + mercado SP',d:'Diploma de altíssimo valor sem mensalidade. Acesso ao maior mercado de trabalho do país com o respaldo do nome USP.'},
+   ]},
+ ],
+ civil:[
+  {nome:'POLI-USP',cidade:'São Paulo · SP',gov:'est',nota:760,turnos:['Integral'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🏗️',t:'Maior polo de obras do Brasil na porta',d:'SP concentra as maiores construtoras do Brasil (Cyrela, MRV, Camargo Corrêa, Odebrecht). Estágios acessíveis desde o 3º semestre via rede de alumni.'},
+    {ico:'🏆',t:'Referência em estruturas e geotecnia',d:'Laboratório de mecânica dos solos e grupo de estruturas são referência nacional. Professores com experiência em obras de grande porte (pontes, metrô, barragens).'},
+   ]},
+  {nome:'UFRJ',cidade:'Rio de Janeiro · RJ',gov:'fed',nota:702,sisu:true,turnos:['Integral','Noturno (parcial)'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'🛢️',t:'Infraestrutura para O&G',d:'Com Petrobras e concessionárias de gás próximas, há demanda por eng. civil em obras offshore, dutos e infraestrutura de energia. Diferencial único no Brasil.'},
+    {ico:'🌊',t:'Engenharia costeira e portuária',d:'Localização e parcerias com o Laboratório de Hidráulica Computacional permitem especialização em obras marítimas e portuárias.'},
+   ]},
+ ],
+ psi:[
+  {nome:'USP',cidade:'São Paulo · SP',gov:'est',nota:715,turnos:['Integral'],gov_label:'Estadual',
+   diferenciais:[
+    {ico:'🧠',t:'IPUSP: clínica e pesquisa de ponta',d:'Instituto de Psicologia da USP tem serviços clínicos próprios onde alunos atendem sob supervisão desde o 4º ano. Pesquisa em neurociência cognitiva, psicanálise e saúde mental.'},
+    {ico:'🏥',t:'Estágio no HU-USP',d:'Parceria com Hospital Universitário permite estágio em psicologia hospitalar (UTI, oncologia, pediatria) — área com alta demanda e poucos profissionais formados.'},
+   ]},
+  {nome:'UFMG',cidade:'Belo Horizonte · MG',gov:'fed',nota:692,sisu:true,turnos:['Integral'],gov_label:'Federal',
+   diferenciais:[
+    {ico:'🤝',t:'FAFICH com forte tradição clínica',d:'Faculdade com ênfase em psicologia clínica e comunitária. Clínica escola bem estruturada com supervisão de qualidade.'},
+    {ico:'🔬',t:'Grupos de pesquisa ativos',d:'Pesquisa em cognição, psicologia escolar e saúde coletiva. Bolsas CNPq disponíveis para alunos de destaque.'},
+   ]},
+ ],
+};
+
+const cargos={
+ mec:[
+  {nome:'Eng. de Projetos CAD/FEA',nivel:'jr',sal:'R$ 5,5–8,5k',pct:28,desc:'Passa o dia modelando peças e conjuntos em SolidWorks ou Inventor. Executa simulações de elementos finitos (ANSYS, SimScale) pra checar tensão e deformação. Gera desenhos técnicos com GD&T pra usinagem ou fundição. Reuniões de alinhamento com automação e qualidade. Trabalho 90% em escritório.'},
+  {nome:'Eng. de Manutenção Industrial',nivel:'pl',sal:'R$ 7–13k',pct:20,desc:'Rotina mista: escritório de manhã (análise de OEE, FMEA, ordens de serviço no SAP) e chão de fábrica à tarde (acompanhar paradas, inspecionar equipamentos). Lidera equipes de técnicos. Responsável por planos de manutenção preditiva (vibração, termografia, análise de óleo). Cobra resultado de produção.'},
+  {nome:'Eng. de Processo / O&G',nivel:'sr',sal:'R$ 14–30k',pct:18,desc:'Simula e otimiza processos em plataformas offshore ou refinarias (Petrobras, Shell, Equinor). Usa HYSYS, PIPESIM ou Aspen. Participa de HAZOP e revisão de P&IDs. Muita análise de dados, relatórios técnicos e reuniões com operação. Viagens frequentes a campo ou plataforma. Alta responsabilidade e exposição a risco.'},
+  {nome:'Eng. de Produto (Indústria)',nivel:'pl',sal:'R$ 8–15k',pct:16,desc:'Acompanha o produto desde o conceito até a linha de produção. Interface diária com marketing (requisitos), produção (viabilidade) e qualidade (testes). Cuida de revisões de design, custo de produto (BOM) e homologações. Empresas de bens de capital, automotivo (Embraer, Volkswagen, Bosch) ou linha branca.'},
+  {nome:'Pesquisador / Mestrando',nivel:'esp',sal:'R$ 2,2k bolsa + proj.',pct:9,desc:'Trabalha em laboratório universitário (COPPE, Poli-USP, UFMG) ou centro P&D (CENPES, SENAI Inovação, IPT). Manhã: experimentos ou simulações. Tarde: escrita de artigos, reunião com orientador. Requer mestrado. Possibilidade de bolsa CAPES/CNPq + renda em projetos industriais.'},
+  {nome:'Outro / Transição',nivel:'jr',sal:'—',pct:9,desc:'18% dos formados migram pra fora da engenharia. Caminhos mais comuns: gestão de produto em tech (boa base analítica), consultoria (McKinsey, BCG recrutam engenheiros), finanças estruturadas, empreendedorismo industrial ou cargo público via concurso ANEEL, ANEEL, ANP.'}
+ ],
+ cc:[
+  {nome:'Dev. Backend / Fullstack Jr',nivel:'jr',sal:'R$ 5–9k',pct:34,desc:'Implementa APIs REST/GraphQL, trabalha com banco de dados (PostgreSQL, MongoDB), faz code review e escreve testes unitários. Reuniões diárias de daily, planning e retro. Stack mais comum no mercado BR: Node.js, Java Spring, Python FastAPI ou Go. Primeiros 6–18 meses: muito mentoring, muita leitura de código legado.'},
+  {nome:'Dev. Pleno / Sênior',nivel:'pl',sal:'R$ 10–22k',pct:22,desc:'Define arquitetura de features, lidera decisões técnicas no squad, mentora juniores. Negocia escopo com PM, escreve RFCs, revisa PRs. Domina pelo menos uma stack de ponta a ponta. Empresas estrangeiras (remote-first) pagam nessa faixa em dólar ou euro — alavanca bastante.'},
+  {nome:'Eng. de Dados / ML',nivel:'pl',sal:'R$ 12–25k',pct:16,desc:'Constrói e mantém pipelines de dados (Airflow, dbt, Spark). Cria feature stores, treina e monitora modelos de ML em produção (MLflow, SageMaker). Trabalha muito com SQL e Python. A corrida de IA puxou o salário dessa carreira rapidamente — é uma das que mais crescem no Brasil agora.'},
+  {nome:'Tech Lead / Staff Eng.',nivel:'sr',sal:'R$ 20–45k',pct:12,desc:'Não é mais gestão, é influência técnica. Define padrões de arquitetura pra múltiplos times, faz revisão de decisões técnicas de alto impacto, facilita discussões de trade-off. Cobra e mantém a qualidade técnica da empresa. Geralmente 6 a 10 anos de experiência.'},
+  {nome:'Eng. de Segurança / DevOps',nivel:'pl',sal:'R$ 11–22k',pct:10,desc:'DevOps: cuida de CI/CD, IaC (Terraform), observabilidade (Datadog, Grafana) e cloud (AWS, GCP, Azure). AppSec: faz modelagem de ameaças, pentests, revisão de segurança em código. Ambas as carreiras têm alta demanda e remuneração acima da média.'},
+  {nome:'Pesquisador / Doutorado',nivel:'esp',sal:'R$ 10–28k',pct:6,desc:'Pesquisa em IA generativa, sistemas distribuídos, criptografia ou computação quântica. Big techs (Google DeepMind, Meta FAIR, OpenAI) ou universidades. Geralmente requer doutorado (5 a 6 anos). Publicações em NeurIPS, ICML ou CVPR valem ouro.'}
+ ],
+ med:[
+  {nome:'Clínico Geral / ESF',nivel:'jr',sal:'R$ 9–16k',pct:28,desc:'Atende em UPA, CAPS, ESF ou consultório geral. Rotina de 8 a 12 consultas por turno. Agenda com casos diversos — desde pressão alta e diabetes até triagem de emergência. Plantões de 12h ou 24h são comuns nos primeiros anos. Estabilidade no setor público, mas carga alta.'},
+  {nome:'Residente',nivel:'pl',sal:'R$ 4,1–5,8k bolsa',pct:26,desc:'Treinamento de 2 a 5 anos numa especialidade dentro do hospital. Jornada de 60h semanais previstas em lei, mas na prática ultrapassa com frequência. Aprende fazendo — cirurgias, procedimentos, diagnóstico assistido por supervisor. A residência define sua carreira toda. Especialidades mais concorridas: Dermatologia, Radiologia, Ortopedia, Cardiologia.'},
+  {nome:'Especialista em consultório',nivel:'sr',sal:'R$ 18–50k',pct:28,desc:'Depois da residência, abre ou se associa a consultório. Os primeiros 3–5 anos são de construção de agenda. A renda depende do modelo: plano de saúde (tabela baixa, alto volume) ou particular (tabela livre, menos consultas). Especialidades cirúrgicas faturam mais — e têm mais pressão e plantão.'},
+  {nome:'Médico Hospitalar / UTI',nivel:'pl',sal:'R$ 12–30k',pct:12,desc:'Trabalha exclusivamente em ambiente hospitalar (UTI, hospital-dia, oncologia, pronto-socorro). Plantões bem pagos mas exaustivos. Alta exposição a casos graves. Requer especialização em medicina intensiva ou emergência. Hospitais privados (Sírio-Libanês, Albert Einstein) pagam no topo da faixa.'},
+  {nome:'Outro',nivel:'jr',sal:'—',pct:6,desc:'Medicina do trabalho (empresas e concursos), saúde pública (OMS, MS, secretarias), indústria farmacêutica (medical affairs, clinical research), telemedicina, criação de conteúdo médico digital ou gestão hospitalar.'}
+ ],
+ dir:[
+  {nome:'Advogado Trabalhista / Civil',nivel:'jr',sal:'R$ 3,5–7k',pct:32,desc:'Peças processuais, audiências, atendimento a clientes, pesquisa jurídica. No início, principalmente pesquisa e escrita. Após 2–3 anos começa a representar sozinho. Áreas mais aquecidas: trabalhista (sempre demanda), tributário (complexo, bem pago) e compliance.'},
+  {nome:'Servidor Público / Concurso',nivel:'pl',sal:'R$ 12–35k',pct:28,desc:'Analista de tribunal, técnico judiciário, procurador municipal, defensor público ou delegado. Cargos com estabilidade, 13º, férias de 30 dias e progressão por tempo de serviço. A aprovação leva de 1 a 5 anos de estudo pós-formatura. Os mais concorridos: DPU, MP, TRF.'},
+  {nome:'Advogado In-House / Consultivo',nivel:'pl',sal:'R$ 8–22k',pct:22,desc:'Dentro de empresa como jurídico interno. Analisa contratos, assessora gestores em riscos legais, cuida de compliance e regulatório. Horários mais estáveis que escritório contencioso. Crescimento depende do tamanho da empresa. Bancos, mineradoras e big techs pagam na parte alta da faixa.'},
+  {nome:'Sócio de Escritório',nivel:'sr',sal:'R$ 28–90k',pct:10,desc:'Após 8–12 anos de carreira num escritório ou abrindo o próprio. Renda alta mas totalmente variável — depende de carteira de clientes. Bancas internacionais (Pinheiro Neto, TozziniFreire, Lefosse) pagam no topo. Exige construção de relacionamentos e reputação sólida.'},
+  {nome:'Magistrado / Promotor',nivel:'esp',sal:'R$ 28–37k',pct:8,desc:'Juiz federal, estadual, promotor de justiça ou defensor público concursado. Uma das carreiras mais estáveis e bem remuneradas do Brasil, com teto pelo subsídio do STF. O concurso é extremamente difícil: 3 a 6 anos de preparação após a formatura. Vale cada segundo de estudo.'}
+ ],
+ adm:[
+  {nome:'Analista Financeiro / Controladoria',nivel:'jr',sal:'R$ 4,5–8k',pct:32,desc:'Constrói planilhas de controle, faz fechamento mensal, analisa desvios de orçamento e prepara relatórios pra diretoria. Usa Excel avançado, SAP ou Totvs. Rotina de escritório com pico nos fechamentos (últimos dias do mês). Porta de entrada pra carreira em finanças corporativas.'},
+  {nome:'Analista de Marketing / Growth',nivel:'jr',sal:'R$ 4–7,5k',pct:22,desc:'Cuida de campanhas digitais (Meta Ads, Google Ads), analisa métricas (CPA, ROAS, LTV), cria relatórios de performance. Em startups, faz tudo sozinho. Em grandes empresas, é especialista em um canal. Demanda alta — especialmente quem domina dados (GA4, SQL básico, Looker).'},
+  {nome:'Consultor Estratégico',nivel:'pl',sal:'R$ 10–25k',pct:18,desc:'Trabalha em MBB (McKinsey, BCG, Bain) ou Big 4 (Deloitte, EY, KPMG, PwC). Resolve problemas de negócio em projetos de 4 a 12 semanas pra múltiplos clientes. Ritmo intenso (60–70h/semana), muito travel, mas trampolim de carreira incomparável. Saída comum: C-level, fundo de PE ou startup.'},
+  {nome:'Gerente de Produto (PM)',nivel:'pl',sal:'R$ 10–20k',pct:12,desc:'Define roadmap, prioriza backlog, coordena engenharia e design, mede impacto no negócio. Carreira que migrou muito de ADM pra tech. Exige base analítica (dados), comunicação clara e visão de produto. Startups e big techs pagam no topo. Habilidade mais valorizada em 2025/26.'},
+  {nome:'C-Level / Diretor',nivel:'esp',sal:'R$ 35–180k',pct:6,desc:'CEO, CFO, COO, CMO, CPO. Responsável por resultado do negócio, time de liderança e visão estratégica. Geralmente após 15–20 anos. Em startups, pode vir antes se você for founder. Em corporações, a rota é gerência → diretoria → VP → C-level.'},
+  {nome:'Outro',nivel:'jr',sal:'—',pct:10,desc:'Empreendedor, gestor público (concurso BNDES, BCB, Receita Federal), professor de MBA, criador de conteúdo de negócios, investidor anjo.'}
+ ],
+ civil:[
+  {nome:'Eng. de Obras / Gerente de Canteiro',nivel:'pl',sal:'R$ 8–16k',pct:32,desc:'No canteiro cedo: acompanha concretagem, fiscaliza subempreiteiros, atualiza cronograma no MS Project. No escritório: planilha de custos, relatório diário de obra (RDO), reunião com cliente. Exige mobilidade — às vezes morar em outra cidade por meses. Vida intensa mas sem mesmice.'},
+  {nome:'Eng. Calculista / Estrutural',nivel:'jr',sal:'R$ 5–10k',pct:28,desc:'Dimensiona estruturas de concreto armado (SketchUp + CYPECAD ou TQS) e aço (Metálicas3D). Verifica normas ABNT. No início faz memória de cálculo e revisão. Com experiência, assume projetos inteiros e assina ART. 90% do trabalho é em escritório de projetos.'},
+  {nome:'Eng. de Planejamento / BIM',nivel:'pl',sal:'R$ 9–18k',pct:18,desc:'Controla cronograma físico-financeiro de obras usando Primavera P6 ou MS Project. Em BIM: modela e coordena projetos em Revit, detecta interferências (Navisworks), implementa o processo BIM na empresa. Demanda altíssima com a exigência de BIM em obras públicas.'},
+  {nome:'Setor Público / DNIT / Prefeitura',nivel:'pl',sal:'R$ 10–22k',pct:12,desc:'Concursos em prefeituras, DNIT, CREA, Secretarias de Obras, agências reguladoras. Fiscaliza obras, analisa projetos, emite autorizações. Estabilidade total num mercado que sofre com ciclos econômicos. Cargos federais (DNIT, Infraero) pagam no topo da faixa.'},
+  {nome:'Outro',nivel:'jr',sal:'—',pct:10,desc:'Perícia técnica (laudos para advogados e seguradoras), gestão de facilities, sustentabilidade e construção verde (LEED), avaliações imobiliárias, ou transição para gestão de projetos em outras indústrias.'}
+ ],
+ psi:[
+  {nome:'Psicólogo Clínico (autônomo)',nivel:'pl',sal:'R$ 4–14k',pct:42,desc:'Atende pacientes em consultório próprio, alugado ou online. Agenda de 6 a 12 consultas por dia. Primeira infância: construir carteira leva 2–4 anos — é o período mais difícil financeiramente. A renda escala com reputação e especialização. TCC é a abordagem com maior demanda e mais fácil de monetizar. Psicanalistas demoram mais pra se estabelecer.'},
+  {nome:'Psicólogo Organizacional (RH)',nivel:'pl',sal:'R$ 5–11k',pct:22,desc:'Dentro de empresas: cuida de R&S (triagem, entrevistas por competência, assessment), T&D (capacitação, onboarding), cultura organizacional, pesquisa de clima. Em consultorias de RH: atende múltiplos clientes. Horário comercial, estabilidade, crescimento via promoção na hierarquia corporativa.'},
+  {nome:'Psicólogo Escolar / Educacional',nivel:'jr',sal:'R$ 3,5–7k',pct:14,desc:'Trabalha em escolas acompanhando alunos com dificuldades de aprendizagem, comportamento ou desenvolvimento. Faz devolutivas pra famílias e professores. Setor público (concurso) oferece estabilidade. Setor privado (escolas bilíngues, COCs, Rede Anglo) paga melhor mas exige mais.'},
+  {nome:'Pesquisador / Docente',nivel:'esp',sal:'R$ 5–22k',pct:12,desc:'Mestrado ou doutorado em universidade pública. Pesquisa comportamento, cognição, saúde mental ou psicologia social. Publica artigos, orienta alunos, ministra aulas. Concurso pra professor federal é estável e bem pago (Classe A: ~R$ 10k + benefícios). Carreira longa mas recompensadora intelectualmente.'},
+  {nome:'Outro',nivel:'jr',sal:'—',pct:10,desc:'Psicologia hospitalar (UTI, oncologia, cuidados paliativos), CAPS (saúde pública, concurso), perícia judicial (TJ, INSS), criação de conteúdo digital (podcast, Instagram, cursos EAD) ou atendimento online via plataformas especializadas.'}
+ ]
+};
+
+const aboutP={
+ mec:{
+  sinopse:`Bacharelado de <strong>5 anos</strong> com base em <strong>física, matemática e materiais</strong>. Forma pra projeto, manutenção, energia e produção industrial.`,
+  completo:`<p>Engenharia mecânica é o curso que projeta, constrói e mantém tudo que tem movimento — carros, turbinas, plataformas de petróleo, máquinas industriais. Os dois primeiros anos são pesados em <strong>cálculo, física e mecânica geral</strong>.</p><p>Do 3º em diante entram disciplinas aplicadas: <strong>termodinâmica, mecânica dos fluidos, materiais, projeto de máquinas e CAD</strong>. Estágio costuma sair entre o 5º e o 7º período.</p><p>O mercado é amplo e estável. As contratações mais fortes vêm de <strong>óleo & gás</strong> (Petrobras, Shell, Equinor), <strong>automotivo</strong> (Stellantis, Volkswagen, Embraer) e <strong>energia</strong> (Eletrobras, Engie).</p><p>Dica de veterano: dominar SolidWorks ou Inventor cedo abre portas. E nunca subestime o lab — é onde você prova que sabe o que está fazendo.</p>`,
+  pctMantem:68,
+  outrasAreas:[
+   {nome:'Tecnologia (TI e dados)',pct:12,desc:'Migram pra análise de dados, gestão de produto, automação industrial ou TI. Base matemática facilita transição.'},
+   {nome:'Gestão e consultoria',pct:9,desc:'Big 4 (Deloitte, EY) e MBB (McKinsey, BCG, Bain) recrutam muito engenheiros mecânicos pra trainees.'},
+   {nome:'Empreendedorismo',pct:6,desc:'Abrem empresas de manutenção, escritórios de projeto, prestadoras de serviços técnicos ou startups industriais.'},
+   {nome:'Acadêmica e pesquisa',pct:5,desc:'Mestrado, doutorado e carreira em laboratórios de pesquisa pública (USP, Coppe) ou privada (CENPES).'}
+  ]
+ },
+ cc:{
+  sinopse:`Bacharelado de <strong>4 anos</strong> pesado em teoria. Forma dev, cientista de dados, pesquisador ou founder de startup.`,
+  completo:`<p>Ciência da computação não é faculdade de programação. É um curso de <strong>matemática aplicada, lógica e algoritmos</strong> — programar bem é só o resultado natural disso.</p><p>Os 2 primeiros anos têm base forte em cálculo, álgebra linear, matemática discreta e introdução a algoritmos. Do meio do curso pra frente vêm <strong>sistemas operacionais, redes, banco de dados, IA, compiladores e engenharia de software</strong>.</p><p>O mercado é o mais aquecido do Brasil hoje. Estágio de 3 a 4 mil reais no 3º semestre é comum. Quem se forma com bom CV técnico (open source, hackathons, iniciação científica) sai com vagas de 8 a 12k de júnior.</p><p>Dica de veterano: começa GitHub no 1º período. Empresas leem código pessoal antes do CV.</p>`,
+  pctMantem:78,
+  outrasAreas:[
+   {nome:'Empreendedorismo',pct:9,desc:'Founders de startups de tecnologia, principalmente SaaS B2B. CC é um dos cursos com mais empreendedores no Brasil.'},
+   {nome:'Finanças quantitativas',pct:7,desc:'Hedge funds, mesa de trading, finanças quantitativas. Salários iniciais comparáveis a big tech.'},
+   {nome:'Acadêmica e pesquisa',pct:4,desc:'Mestrado, doutorado e pesquisa em IA, sistemas distribuídos, segurança ou computação quântica.'},
+   {nome:'Consultoria e gestão',pct:2,desc:'Migram pra MBB ou tech consulting nas Big 4. Carreira mais empresarial que técnica.'}
+  ]
+ },
+ adm:{
+  sinopse:`Bacharelado de <strong>4 anos</strong> generalista cobrindo finanças, marketing, RH e operações. Versátil mas pede networking ativo.`,
+  completo:`<p>Administração é o curso mais versátil do Brasil. Você sai sabendo um pouco de tudo: <strong>contabilidade, finanças, marketing, gestão de pessoas, operações, estratégia e empreendedorismo</strong>.</p><p>A grade é leve em ciências exatas mas pesada em ciência social aplicada. Os 2 primeiros anos são introdutórios. Do 3º em diante você escolhe trilhas conforme a área de interesse.</p><p>O mercado depende muito da escola. <strong>FGV, Insper e USP</strong> abrem portas pra finanças, consultoria e M&A. Outras formam principalmente analistas, supervisores e gerentes em empresas médias.</p><p>Dica de veterano: networking conta mais que disciplina. Empresas júnior e organizações estudantis são onde o ganho real acontece.</p>`,
+  pctMantem:60,
+  outrasAreas:[
+   {nome:'Empreendedorismo',pct:15,desc:'O curso forma muitos empreendedores, principalmente em comércio, serviços e tech. Visão generalista ajuda.'},
+   {nome:'Finanças e mercado',pct:10,desc:'Bancos de investimento, asset management, trading e M&A nas grandes consultorias. Caminho exige FGV/Insper/USP.'},
+   {nome:'Marketing e comunicação',pct:8,desc:'Agências, área de marketing em grandes empresas, publicidade, branding.'},
+   {nome:'Setor público',pct:7,desc:'Concursos (BACEN, Receita, BNDES) ou cargos de gestão em prefeituras e governos.'}
+  ]
+ },
+ med:{
+  sinopse:`<strong>6 anos</strong> de graduação <strong>+ residência</strong>. O curso mais concorrido do país, com retorno alto e jornada longa.`,
+  completo:`<p>Medicina é o curso mais longo e mais difícil de entrar do Brasil. O vestibular é o mais concorrido (até 1:500 nas federais). Mas a recompensa é uma das mais altas em <strong>retorno financeiro e prestígio social</strong>.</p><p>Os 2 primeiros anos são o ciclo básico: <strong>anatomia, fisiologia, bioquímica, farmacologia</strong>. Do 3º ao 4º entram as clínicas teóricas (clínica médica, cirurgia, pediatria, ginecologia, psiquiatria). Os 5º e 6º anos são o <strong>internato</strong> — você passa o dia inteiro no hospital.</p><p>Depois de formado, vem a <strong>residência</strong> (2 a 5 anos) onde você escolhe sua especialidade. Do vestibular ao consultório próprio: 10 a 13 anos.</p><p>Dica de veterano: escolha sua área com calma. A residência define sua carreira inteira e mudar depois é muito difícil.</p>`,
+  pctMantem:88,
+  outrasAreas:[
+   {nome:'Saúde pública e gestão',pct:5,desc:'Cargos em ministério da saúde, secretarias estaduais e gestão hospitalar. Pra quem prefere sistêmico ao individual.'},
+   {nome:'Pesquisa e academia',pct:3,desc:'Pesquisa clínica, professor universitário, indústria farmacêutica (medical affairs, P&D).'},
+   {nome:'Empreendedorismo médico',pct:3,desc:'Clínicas próprias com escala, healthtechs, plataformas digitais de saúde, telemedicina.'},
+   {nome:'Indústria farmacêutica',pct:1,desc:'Carreira em laboratórios e farmacêuticas em áreas como medical affairs, regulatório e P&D.'}
+  ]
+ },
+ dir:{
+  sinopse:`Bacharelado de <strong>5 anos</strong> com <strong>OAB</strong> ao final. Caminhos: advocacia, carreira pública, magistratura ou consultivo.`,
+  completo:`<p>Direito é mais leitura do que qualquer outro curso. Os primeiros anos cobrem <strong>teoria do direito, constitucional, civil e penal</strong>. Depois entram processual, tributário, empresarial, trabalhista e os ramos específicos.</p><p>A diferença está no que você faz fora da sala: estágio em escritório ou no fórum desde o 3º semestre, monitoria, semana acadêmica. Quem só faz a graduação se forma sem rumo claro.</p><p>Pra advogar você precisa passar na <strong>OAB</strong> (a prova é tão importante quanto o diploma). Muita gente vai pra <strong>carreira pública</strong>: concurso pra juiz, promotor, defensor ou procurador — alguns dos cargos mais bem pagos do Brasil.</p><p>Dica de veterano: já no 5º período comece a estudar pra OAB. Não deixe pra depois da formatura.</p>`,
+  pctMantem:72,
+  outrasAreas:[
+   {nome:'Concurso público',pct:14,desc:'Juiz, promotor, defensor, delegado, procurador, analista de tribunal. Salários iniciais de 18k a 35k.'},
+   {nome:'Empresarial e in-house',pct:6,desc:'Departamentos jurídicos de empresas e bancos. Mais estável e analítico, menos litigioso.'},
+   {nome:'Acadêmica',pct:4,desc:'Mestrado, doutorado, professor universitário e pesquisa jurídica em institutos.'},
+   {nome:'Política e gestão pública',pct:4,desc:'Carreira política, assessoria parlamentar, governos. Direito é a porta de entrada clássica pra política.'}
+  ]
+ },
+ civil:{
+  sinopse:`Bacharelado de <strong>5 anos</strong> focado em estruturas, obras, infraestrutura e materiais. Mercado cíclico mas recompensador.`,
+  completo:`<p>Engenharia civil constrói tudo que segura gente em cima: prédios, pontes, estradas, redes de água e esgoto, barragens. É um dos cursos mais práticos das engenharias.</p><p>A base é <strong>cálculo, física e mecânica</strong>. Depois entram <strong>estruturas (concreto e aço), hidráulica, geotecnia, topografia e gestão de obras</strong>. O domínio de CAD e BIM é cada vez mais decisivo no mercado.</p><p>O mercado é <strong>cíclico</strong> — segue o ritmo do PIB e da construção civil. Em bons momentos, há vagas pra tudo: construtoras, empresas de projeto, setor público. Em momentos ruins, fica concentrado em manutenção, pequenas obras e perícia.</p><p>Dica de veterano: tire o CREA assim que se formar e estude BIM antes mesmo da formatura.</p>`,
+  pctMantem:70,
+  outrasAreas:[
+   {nome:'Setor público',pct:12,desc:'Concursos pra prefeituras, DNIT, agências reguladoras, secretarias. Estabilidade num mercado cíclico.'},
+   {nome:'Gestão de projetos',pct:8,desc:'PMP, gestão de obras em empresas de grande porte, gestão de portfolio em consultoria.'},
+   {nome:'Empreendedorismo',pct:6,desc:'Abrem pequenas construtoras, escritórios de projeto, consultoria técnica ou perícia.'},
+   {nome:'Tecnologia (BIM)',pct:4,desc:'Especialização em modelagem digital, sustentabilidade, construção 4.0, plataformas de obras.'}
+  ]
+ },
+ psi:{
+  sinopse:`Bacharelado de <strong>5 anos</strong> abrindo pra clínica, organizacional, escolar, hospitalar ou pesquisa. Estágio obrigatório supervisionado.`,
+  completo:`<p>Psicologia mistura <strong>filosofia, biologia e ciência social</strong>. É um curso que parece leve no começo e fica pesado nas últimas etapas (psicopatologia e estágio clínico).</p><p>A grade tem 4 grandes blocos: <strong>bases</strong> (psicologia geral, biológica, social, do desenvolvimento), <strong>abordagens</strong> (psicanálise, comportamental, cognitiva, humanista), <strong>avaliação</strong> (testes, entrevistas) e <strong>práticas</strong> (estágios em clínica, hospital, escola ou empresa).</p><p>O mercado é amplo mas pulverizado. Maioria atua como autônoma em clínica. As que vão pra empresa entram via RH ou área de cultura. Quem vai pra concurso (CAPS, hospitais públicos, INSS) tem estabilidade mas teto baixo.</p><p>Dica de veterano: faça todos os estágios em áreas diferentes durante a graduação. É a melhor forma de descobrir onde você se encaixa.</p>`,
+  pctMantem:65,
+  outrasAreas:[
+   {nome:'Empresarial e RH',pct:14,desc:'Recursos humanos, cultura organizacional, recrutamento e seleção, treinamento e desenvolvimento.'},
+   {nome:'Empreendedorismo',pct:8,desc:'Clínicas próprias, terapias online, criação de conteúdo (Instagram, podcast, cursos online).'},
+   {nome:'Educação',pct:7,desc:'Psicologia escolar, professores universitários, formação de educadores, consultoria pedagógica.'},
+   {nome:'Pesquisa',pct:6,desc:'Mestrado, doutorado e pesquisa em universidades públicas. Carreira longa mas estável.'}
+  ]
+ }
+};
+const skillsP={
+ mec:[['Matemática','Cálculo I-IV, equações diferenciais, álgebra linear'],['Física aplicada','Mecânica, termodinâmica, eletromagnetismo, fluidos'],['Projeto e CAD','SolidWorks, Inventor, simulação por elementos finitos'],['Materiais e processos','Materiais, fabricação, soldagem, tratamentos térmicos']],
+ cc:[['Algoritmos e estruturas','Análise de complexidade, grafos, programação dinâmica'],['Matemática discreta','Lógica, combinatória, teoria dos grafos, probabilidade'],['Sistemas','Sistemas operacionais, redes, compiladores, banco de dados'],['Engenharia de software','Versionamento, testes, CI/CD, arquitetura']],
+ med:[['Ciências básicas','Anatomia, bioquímica, fisiologia, farmacologia'],['Clínicas','Semiologia, clínica médica, cirurgia, ginecologia, pediatria'],['Práticas','Estágios em UPA, hospital, ESF — internato no 5º ano'],['Saúde coletiva','Epidemiologia, saúde pública, bioética']],
+ dir:[['Teoria','Filosofia, sociologia jurídica, hermenêutica'],['Públicos','Constitucional, administrativo, tributário, penal'],['Privados','Civil, comercial, do trabalho, internacional'],['Prática','Processo civil, processo penal, prática jurídica']],
+ adm:[['Quantitativos','Matemática financeira, estatística, contabilidade'],['Gestão','Estratégia, operações, marketing, finanças corporativas'],['Pessoas','Comportamento organizacional, RH, liderança'],['Empreendedorismo','Modelo de negócios, inovação']],
+ civil:[['Cálculo e materiais','Resistência dos materiais, concreto, aço'],['Estruturas','Análise estrutural, fundações, dimensionamento'],['Hidráulica e saneamento','Hidrologia, sistemas hidráulicos'],['Construção','Planejamento, custos, gerenciamento de obras']],
+ psi:[['Bases','Psicologia geral, biológica, social, do desenvolvimento'],['Abordagens','Psicanálise, comportamental, cognitiva, humanista'],['Avaliação','Testes, entrevistas, análise institucional'],['Práticas','Estágios em clínica, hospital, escola ou empresa']],
+};
+const revs={
+ mec:[{u:U.ra,vet:true,r:5,t:'Curso é pesado no começo, mas vale muito. Lab de termo era meu pesadelo e virou minha matéria favorita. IPOLI tem ótimo corpo docente.'},{u:U.pa,r:4,t:'Conteúdo top, mas o ritmo no início é massacrante. Cálculo I derrubou metade da turma.'},{u:U.ju,vet:true,r:5,t:'Saí com proposta antes de formar. Mercado de O&G no Sudeste recebe bem quem faz UFRJ.'}],
+ cc:[{u:U.be,vet:true,r:5,t:'Empregabilidade insana. Saí no 4º período com proposta. Foca em projetos pessoais desde já.'},{u:U.ga,r:5,t:'Tô no 1º período e adorando. Algoritmos é assustador mas faz sentido com prática.'},{u:U.he,r:4,t:'Curso muito teórico se você quer trabalhar com web. Compensa fazer estágio cedo.'}],
+ med:[{u:U.an,vet:true,r:5,t:'Vale cada hora estudada. A residência é um marco — escolha sua área com calma.'},{u:U.ca,r:4,t:'Início brutal, muita decoreba. Mas quando entra a clínica, tudo muda.'}],
+ dir:[{u:U.is,vet:true,r:4,t:'Curso amplo. UERJ tem ótimo corpo docente em direito público. OAB exige preparo extra.'},{u:U.ti,r:4,t:'Carreira pública compensa muito. Estuda pra concurso desde o 3º período.'}],
+ adm:[{u:U.ju,r:4,t:'Curso bom pra quem quer carreira corporativa ou empreender. Networking conta muito.'}],
+ civil:[{u:U.vi,r:4,t:'Mercado cíclico — quando bom, é muito bom. Estuda BIM e cálculo estrutural.'}],
+ psi:[{u:U.an,r:5,t:'Estágios obrigatórios são o melhor do curso. Tente passar por todas as áreas.'}]
+};
+
+
+function buildCourseList(){
+ document.getElementById('courseList').innerHTML=Object.keys(courses).map(k=>{const c=courses[k];return `<div class="ci-row" onclick="openCourse('${k}')"><div class="cico">${icn(c.ico)}</div><div style="flex:1;"><div class="cn">${c.name}</div><div class="cm">${c.cm}</div></div><span class="ci-chev">${icn('ic-chev')}</span></div>`;}).join('');
+}
+function filterCourses(q){q=(q||'').toLowerCase();document.querySelectorAll('#courseList .ci-row').forEach(el=>{el.style.display=el.querySelector('.cn').textContent.toLowerCase().includes(q)?'':'none';});}
+
+let activeCourse=null,activeTab=0,govFilter='todos',writingStars=0;
+function openCourse(id){
+ activeCourse=id;activeTab=0;govFilter='todos';writingStars=0;
+ document.getElementById('dT').textContent=courses[id].name;
+ document.getElementById('dS').textContent='Bacharelado · '+courses[id].cm;
+ document.getElementById('dIcon').innerHTML=`<use href="#${courses[id].ico}"/>`;
+ document.querySelectorAll('#dtabs .dtb').forEach((el,i)=>el.classList.toggle('on',i===0));
+ document.getElementById('pListView').classList.add('hidden');
+ document.getElementById('pDetailView').classList.remove('hidden');
+ renderTab();
+}
+function backToList(){document.getElementById('pListView').classList.remove('hidden');document.getElementById('pDetailView').classList.add('hidden');}
+function showTab(i,el){activeTab=i;document.querySelectorAll('#dtabs .dtb').forEach(t=>t.classList.remove('on'));el.classList.add('on');renderTab();}
+
+function toggleSinopse(){
+ const full=document.getElementById('sinopseFull');
+ const btn=document.getElementById('readMoreBtn');
+ const label=document.getElementById('readMoreLabel');
+ full.classList.toggle('on');
+ btn.classList.toggle('on');
+ label.textContent=full.classList.contains('on')?'Ler menos':'Ler mais';
+}
+function toggleCargo(i){
+ const row=document.getElementById('cargo-row-'+i);
+ const desc=document.getElementById('cargo-desc-'+i);
+ row.classList.toggle('expanded');
+ desc.classList.toggle('on');
+}
+
+function starsRow(n){let s='';for(let i=1;i<=5;i++)s+=icn(i<=n?'ic-star':'ic-star-o');return s;}
+
+function renderTab(){
+ const id=activeCourse,body=document.getElementById('dBody');
+ const tempoEmprego={mec:'5–8 meses',cc:'1–3 meses',med:'imediato',dir:'6–12 meses',adm:'3–6 meses',civil:'4–8 meses',psi:'8–18 meses'};
+ const empregab={mec:'88%',cc:'94%',med:'99%',dir:'78%',adm:'82%',civil:'85%',psi:'74%'};
+ const migPct={mec:32,cc:22,med:12,dir:28,adm:40,civil:30,psi:35};
+ if(activeTab===0){
+  const data=aboutP[id];
+  body.innerHTML=`<div class="sl">Resumo</div>
+  <div class="about-c"><div class="about-p">${data.sinopse}</div><div class="sinopse-full" id="sinopseFull">${data.completo}</div><button class="read-more" id="readMoreBtn" onclick="toggleSinopse()"><span id="readMoreLabel">Ler mais</span> ${icn('ic-chev')}</button></div>
+  <div class="sl">Para onde vão os concluintes</div>
+  <div class="area-hero"><div class="area-hero-pct">${data.pctMantem}%</div><div class="area-hero-info"><div class="area-hero-t">Seguem na área principal</div><div class="area-hero-s">Atuam diretamente na profissão pra qual o curso forma</div></div></div>
+  <div class="outras-areas-hint">${100-data.pctMantem}% migram pra outras áreas:</div>
+  <div class="outras-areas">${data.outrasAreas.map(o=>`<div class="outra-area"><div class="outra-area-h"><div class="outra-area-pct">${o.pct}%</div><div class="outra-area-n">${o.nome}</div></div><div class="outra-area-d">${o.desc}</div></div>`).join('')}</div>
+  <div class="sl">Dados do curso</div>
+  <div class="sg">
+   <div class="sc2"><div class="sv">${courses[id].cm.split('·')[0].trim()}</div><div class="sv-s">duração média</div><div class="sv-l">conforme universidade</div></div>
+   <div class="sc2"><div class="sv">${empregab[id]}</div><div class="sv-s">empregabilidade</div><div class="sv-l">formados em 12 meses</div></div>
+   <div class="sc2"><div class="sv">${tempoEmprego[id]}</div><div class="sv-s">até 1º emprego</div><div class="sv-l">após a formatura</div></div>
+   <div class="sc2"><div class="sv">${migPct[id]}%</div><div class="sv-s">migram de área</div><div class="sv-l">nos primeiros 5 anos</div></div>
+  </div>
+  <div class="sl">Avaliação geral</div>
+  <div class="rs"><div><div class="rsb">${id==='med'?'4.7':id==='cc'?'4.6':'4.5'}</div><div class="rs-st">${starsRow(5)}</div></div><div class="rs-r"><div class="rbr"><span class="rbl">5</span><div class="rbw"><div class="rbf" style="width:64%"></div></div><span class="rbc">64%</span></div><div class="rbr"><span class="rbl">4</span><div class="rbw"><div class="rbf" style="width:24%"></div></div><span class="rbc">24%</span></div><div class="rbr"><span class="rbl">3</span><div class="rbw"><div class="rbf" style="width:8%"></div></div><span class="rbc">8%</span></div><div class="rbr"><span class="rbl">2</span><div class="rbw"><div class="rbf" style="width:3%"></div></div><span class="rbc">3%</span></div><div class="rbr"><span class="rbl">1</span><div class="rbw"><div class="rbf" style="width:1%"></div></div><span class="rbc">1%</span></div></div></div>`;
+ } else if(activeTab===1){
+  const cg=cargos[id];
+  body.innerHTML=`<div class="sl">Onde os formados trabalham</div><div style="font-size:11px;color:#6B7280;margin-bottom:4px;font-weight:500;line-height:1.5;">Distribuição baseada em ${cg.length*120}+ veteranos da plataforma.</div><div style="font-size:11px;color:var(--acc);margin-bottom:10px;font-weight:600;line-height:1.5;">Toque em um cargo pra ver o que faz no dia-a-dia.</div><div class="cb">${cg.map((c,i)=>`<div class="cr-row" id="cargo-row-${i}" onclick="toggleCargo(${i})"><div class="cp">${c.pct}%</div><div class="cc-name">${c.nome}<div class="pctb"><div class="pctf" style="width:${Math.min(c.pct*2.5,100)}%"></div></div></div><span class="cs">${c.sal}</span><span class="lv lv-${c.nivel}">${c.nivel}</span><span class="cr-row-chev">${icn('ic-chev')}</span></div><div class="cargo-desc" id="cargo-desc-${i}">${c.desc}</div>`).join('')}</div>
+  <div class="sl">Mercado</div>
+  <div class="dr"><span class="dr-l">Empregabilidade</span><span class="dr-v">${empregab[id]}</span></div>
+  <div class="dr"><span class="dr-l">Salário médio inicial</span><span class="dr-v">${cg[0].sal}</span></div>
+  <div class="dr"><span class="dr-l">Tempo até 1º emprego</span><span class="dr-v">${tempoEmprego[id]}</span></div>`;
+ } else if(activeTab===2){
+  const lst=facs[id]||[];
+  let filt=lst;
+  if(govFilter!=='todos')filt=filt.filter(f=>f.gov===govFilter);
+  body.innerHTML=`<div class="ff"><span class="rf${govFilter==='todos'?' on':''}" onclick="setGov('todos')">Todas</span><span class="rf${govFilter==='fed'?' on':''}" onclick="setGov('fed')">Federal</span><span class="rf${govFilter==='est'?' on':''}" onclick="setGov('est')">Estadual</span><span class="rf${govFilter==='priv'?' on':''}" onclick="setGov('priv')">Privada</span></div>
+  <div class="fs">${icn('ic-search')}<input placeholder="Buscar faculdade…" oninput="filterFacs(this.value)"/></div>
+  <div class="fcount">${filt.length} faculdades · toque pra ver detalhes</div>
+  <div id="facsList">${filt.map(facCard).join('')}</div>`;
+ } else if(activeTab===3){
+  body.innerHTML=`<div class="sl">Áreas principais do curso</div>${skillsP[id].map(s=>`<div class="about-c"><div class="sk-t">${s[0]}</div><div class="sk-x">${s[1]}</div></div>`).join('')}`;
+ } else if(activeTab===4){
+  const rv=revs[id]||[];
+  body.innerHTML=`<div class="wb"><div class="wl">Como foi o seu curso?</div><div class="sr">${[1,2,3,4,5].map(i=>`<button class="sb2${i<=writingStars?' lit':''}" onclick="setStars(${i})">${icn(i<=writingStars?'ic-star':'ic-star-o')}</button>`).join('')}</div><textarea class="wt" placeholder="Compartilhe sua experiência com a comunidade…" id="revText"></textarea><div class="wf"><span style="font-size:10px;color:#767D8B;font-weight:600;">veteranos verificados ganham selo</span><button class="wp" onclick="sendReview()">Publicar</button></div></div>
+  <div class="sl">${rv.length} avaliações</div>${rv.map(r=>`<div class="rev"><div class="rev-h">${av(r.u.av,34)}<div class="rev-info"><div class="rev-n">${r.u.nome}${r.vet?' <span class="vb">veterano</span>':''}</div><div class="rev-r">${r.u.role}</div></div><div class="rev-st">${starsRow(r.r)}</div></div><div class="rev-t">"${r.t}"</div></div>`).join('')}`;
+ } else if(activeTab===5){
+  const qs=courseQuestions[id]||[];
+  body.innerHTML=`<div class="cd-ask">
+   <div class="cd-ask-t">Tem dúvida sobre o curso ou carreira?</div>
+   <textarea class="cd-ask-inp" id="cdAskInp" placeholder="Ex: Vale a pena fazer mestrado logo após a graduação? Como é o mercado de O&G pra recém-formado?…"></textarea>
+   <div class="cd-ask-footer"><span class="cd-ask-hint">Veteranos do curso serão notificados</span><button class="cd-ask-btn" onclick="submitCourseQuestion('${id}')">Perguntar</button></div>
+  </div>
+  <div class="sl">${qs.length} dúvidas respondidas</div>
+  ${qs.map((q,qi)=>`<div class="cd-q">
+   <div class="cd-q-top">${av(q.u.av,28)}<span style="font-size:12px;color:#4C5464;font-weight:600;">${q.u.nome}</span><span style="font-size:10px;color:#5C6474;margin-left:auto;">${q.time}</span></div>
+   <div class="cd-q-txt">${q.text}</div>
+   ${q.ans?`<div class="cd-q-res"><div class="cd-q-res-n">${av(q.ans.u.av,20)}&nbsp;${q.ans.u.nome} <span class="vb">veterano</span></div><div class="cd-q-res-t">${q.ans.text}</div></div>`:'<div style="font-size:11px;color:#5C6474;font-weight:600;">Aguardando resposta de veteranos…</div>'}
+   <div class="cd-q-meta" style="margin-top:8px;"><span>${icn('ic-eye')}${40+qi*23} viram</span></div>
+  </div>`).join('')}`;
+ }
+}
+function setGov(g){govFilter=g;renderTab();}
+function filterFacs(q){q=q.toLowerCase();document.querySelectorAll('#facsList .fc').forEach(el=>{el.style.display=el.querySelector('.fcn').textContent.toLowerCase().includes(q)?'':'none';});}
+function facCard(f){
+ const govL={fed:'Federal',est:'Estadual',priv:'Privada'};
+ return `<div class="fc" style="cursor:pointer;" onclick="openFacDetail('${activeCourse}','${f.nome}')">
+  <div class="fct"><div class="fcm"><div class="fcn">${f.nome}</div><div class="fcf">${f.cidade}</div></div><span class="fcg g-${f.gov}">${govL[f.gov]}</span></div>
+  <div class="fcc">
+   <div class="fcb"><div class="fcbl">${f.sisu?'ENEM/SISU':'Vestibular'}</div><div class="fcbv">${f.nota}</div></div>
+   ${f.mens?`<div class="fcb"><div class="fcbl">Mensalidade</div><div class="fcbv">${f.mens}</div></div>`:''}
+   <div class="fcb" style="margin-left:auto;"><div class="fcbl">Ver detalhes</div><div class="fcbv" style="color:var(--acc);">→</div></div>
+  </div>
+ </div>`;
+}
+function openFacDetail(cursoId,facNome){
+ const f=(facs[cursoId]||[]).find(x=>x.nome===facNome);
+ if(!f)return;
+ document.getElementById('facDetailName').textContent=f.nome;
+ document.getElementById('facDetailSub').textContent=f.cidade+' · '+f.gov_label+(f.sisu?' · ENEM/SISU':'')+(f.mens?' · '+f.mens:'');
+ const t=f.turnos||['Integral'];
+ document.getElementById('facDetailBody').innerHTML=`
+  <div class="fac-tag-row">${['<span class="fac-tag '+f.gov+'">'+f.gov_label+'</span>',f.sisu?'<span class="fac-tag sisu">ENEM/SISU</span>':''].filter(Boolean).join('')}</div>
+  <div class="sl">Por que essa faculdade?</div>
+  ${(f.diferenciais||[]).map(d=>`<div class="fac-diff-item"><div class="fac-diff-ico">${d.ico}</div><div class="fac-diff-t">${d.t}</div><div class="fac-diff-d">${d.d}</div></div>`).join('')}
+  <div class="sl">Turnos disponíveis</div>
+  ${t.map(tn=>`<div class="fac-turno-row"><div class="fac-turno-t">${tn}</div><div class="fac-turno-d">${tn.includes('Integral')?'Manhã e tarde — presença obrigatória em ambos os períodos':tn.includes('Noturno')?'19h–22h30 · Disciplinas técnicas e adaptadas ao perfil trabalhador':'7h–12h · Disciplinas teóricas e práticas de laboratório'}</div></div>`).join('')}
+  <div class="sl">Entrada</div>
+  <div class="dr"><span class="dr-l">${f.sisu?'Nota ENEM mínima (2025)':'Nota de corte'}</span><span class="dr-v">${f.nota}</span></div>
+  ${f.mens?`<div class="dr"><span class="dr-l">Mensalidade</span><span class="dr-v">${f.mens}</span></div>`:''}`;
+ document.getElementById('facDetail').classList.remove('hidden');
+}
+function closeFacDetail(){document.getElementById('facDetail').classList.add('hidden');}
+function setStars(n){writingStars=n;renderTab();}
+function sendReview(){const t=document.getElementById('revText').value.trim();if(!writingStars){showToast('Selecione uma nota');return;}if(!t){showToast('Escreva sua experiência');return;}showToast('Avaliação enviada!');writingStars=0;renderTab();}
+function submitCourseQuestion(id){
+ const t=document.getElementById('cdAskInp').value.trim();
+ if(!t){showToast('Escreva sua dúvida primeiro');return;}
+ if(!courseQuestions[id])courseQuestions[id]=[];
+ courseQuestions[id].unshift({u:U.lm,time:'agora',text:t,ans:null});
+ showToast('Dúvida enviada! Veteranos do curso foram notificados.');
+ renderTab();
+}
+
+const notifs=[
+ {sec:'Hoje',list:[
+  {ic:'ic-bellring',cor:'#E24B4A',m:'⚠️ <b>Rematrícula 2026.2</b> encerra hoje às 18h · UFRJ Macaé.',t:'há 5 min · Aviso institucional',unread:true,act:()=>showToast('Acesse o portal SIGA para rematricular')},
+  {ic:'ic-id',cor:'#3A86FF',m:'<b>Prof. Carlos Henrique</b> cancelou a aula de <b>Física Experimental I</b> de segunda (30/06). Reposição em 07/07.',t:'há 40 min · Professores',unread:true,act:()=>showToast('Ver aba Professores no Ponto de Partida')},
+  {ic:'ic-heart-f',cor:'var(--acc)',m:'<b>Beatriz Souza</b> e outras 11 pessoas curtiram seu post.',t:'há 12 min',unread:true},
+  {ic:'ic-msg',cor:'#3A86FF',m:'<b>Camila Almeida</b> comentou no seu post.',t:'há 38 min',unread:true},
+  {ic:'ic-userplus',cor:'#8B5CF6',m:'<b>Tiago Mendes</b> começou a seguir você.',t:'há 1h',unread:true},
+  {ic:'ic-brief',cor:'#2E8B57',m:'Nova vaga de estágio em <b>Engenharia Mecânica</b> — Petrobras Macaé.',t:'há 2h · Estágios',unread:true},
+ ]},
+ {sec:'Ontem',list:[
+  {ic:'ic-id',cor:'#3A86FF',m:'<b>Prof.ª Marina Souza</b> lançou as notas da P2 de <b>Cálculo III</b> no SIGA.',t:'ontem, 16h20 · Professores',unread:false,act:()=>showToast('Acesse o SIGA para ver sua nota')},
+  {ic:'ic-repeat',cor:'var(--acc)',m:'<b>Henrique Moreira</b> compartilhou seu post.',t:'ontem, 18h30',unread:false},
+  {ic:'ic-star',cor:'var(--acc)',m:'Sua avaliação recebeu o selo <b>Veterana verificada</b>.',t:'seg, 11h40',unread:false},
+ ]},
+];
+function buildNotifs(){
+ const html=notifs.map(g=>`<div class="notif-sec">${g.sec}</div>${g.list.map((n,i)=>`<div class="ni-item${n.unread?' unread':''}" data-sec="${g.sec}" data-i="${i}"><div class="ni-ico" style="background:${n.cor}20;color:${n.cor};">${icn(n.ic)}</div><div class="ni-txt"><div class="ni-m">${n.m}</div><div class="ni-ti">${n.t}</div></div>${n.unread?'<div class="ni-dot"></div>':''}</div>`).join('')}`).join('');
+ const el=document.getElementById('notifList');el.innerHTML=html;
+ el.querySelectorAll('.ni-item').forEach(it=>{it.addEventListener('click',()=>{const g=notifs.find(x=>x.sec===it.dataset.sec);const n=g.list[parseInt(it.dataset.i)];if(n.act)n.act();else showToast('Notificação aberta');});});
+}
+
+function profTab(i,el){
+ document.querySelectorAll('#scrProfile .pt2').forEach(b=>b.classList.remove('on'));el.classList.add('on');
+ const body=document.getElementById('profBody');
+ if(i===0)body.innerHTML=[
+  {t:'Alguém mais está sofrendo com o relatório de física experimental? A propagação de incertezas tá me matando.',m:'há 2 min',l:47,c:12},
+  {t:'Consegui finalizar o relatório de queda livre usando o Tracker. Se alguém precisar de ajuda com o MMQ, estou à disposição.',m:'há 3 dias',l:62,c:18},
+  {t:'Primeira semana no IPOLI Macaé. Estrutura do campus superou minhas expectativas — laboratórios bem equipados.',m:'há 2 semanas',l:118,c:34},
+ ].map(p=>`<div class="mini-post"><div class="mp-t">"${p.t}"</div><div class="mp-m"><span>${icn('ic-heart')}${p.l}</span><span>${icn('ic-msg')}${p.c}</span><span style="margin-left:auto;">${p.m}</span></div></div>`).join('');
+ else if(i===1)body.innerHTML=`<div class="bio-sec"><div class="bio-t">Engenharia mecânica no IPOLI Macaé. Apaixonada por automação industrial e física experimental. Técnica em automação pelo SENAI.</div><div class="ptag-row"><span class="ptag">Eng. Mecânica</span><span class="ptag">Automação</span><span class="ptag">UFRJ</span><span class="ptag">Macaé</span><span class="ptag">Física Exp.</span><span class="ptag">MMQ</span></div><div style="margin-top:14px;">${[['ic-school','UFRJ IPOLI · 3º período'],['ic-pin','Macaé, Rio de Janeiro'],['ic-brief','Téc. em Automação · SENAI'],['ic-lang','Português · English fluent']].map(r=>`<div class="info-row">${icn(r[0])}<span>${r[1]}</span></div>`).join('')}</div></div>`;
+ else body.innerHTML=`<div style="padding:14px 18px;"><div class="about-c"><div style="font-size:10px;color:var(--acc);letter-spacing:0.5px;margin-bottom:6px;font-weight:700;">ENG. MECÂNICA · UFRJ</div><div style="font-size:13px;color:#3A4252;line-height:1.55;">"O curso é pesado no começo — cálculo e física eliminam muita gente. Depois engata e vira super recompensador."</div><div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px;"><span style="font-size:11px;color:#5C6474;font-weight:500;">Veterana · 3º período</span><div class="rev-st">${starsRow(4)}</div></div></div></div>`;
+}
+
+function openCreate(){document.getElementById('createOv').classList.remove('hidden');}
+function closeCreate(){document.getElementById('createOv').classList.add('hidden');document.getElementById('coTa').value='';document.getElementById('coC').textContent='0';}
+function updCount(){document.getElementById('coC').textContent=document.getElementById('coTa').value.length;}
+function publishPost(){
+ const t=document.getElementById('coTa').value.trim();
+ if(!t){showToast('Escreva algo antes!');return;}
+ const soMat=document.getElementById('soMatriculados').checked;
+ if(soMat&&!userMatricula){showToast('Verifique sua matrícula antes!');openMatModal();return;}
+ userPosts.unshift({u:U.lm,time:'agora',text:t,likes:0,comments:0,reposts:0,img:false,liked:false,soMatriculados:soMat});
+ closeCreate();buildFeed();
+ showToast(soMat?'Post publicado — visível só a matriculados!':'Post publicado!');
+}
+
+let userMatricula=null;
+function openMatModal(){document.getElementById('matModal').classList.remove('hidden');}
+function closeMatModal(){document.getElementById('matModal').classList.add('hidden');}
+function confirmMatricula(){
+ const v=document.getElementById('matInput').value.trim();
+ if(v.length<6){showToast('Matrícula inválida');return;}
+ userMatricula=v;closeMatModal();
+ showToast('Matrícula verificada! Acesso liberado.');
+}
+
+function showAlert(title,sub){
+ document.getElementById('alertTitle').textContent=title;
+ document.getElementById('alertSub').textContent=sub;
+ document.getElementById('alertBanner').classList.add('show');
+ document.getElementById('notifBadge').style.display='flex';
+ setTimeout(()=>document.getElementById('alertBanner').classList.remove('show'),6000);
+}
+function closeAlert(){document.getElementById('alertBanner').classList.remove('show');}
+function openReport(){document.getElementById('repModal').classList.remove('hidden');}
+function closeReport(){document.getElementById('repModal').classList.add('hidden');}
+function doReport(r){closeReport();showToast('Denúncia enviada: '+r);}
+function showToast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2500);}
+
+
+/* ===== paleta por aba, extraída dos cards de laboratório do LINC ===== */
+const TAB_TEMA={
+ ponto   :{acc:'#4A5FC4',g1:'#6B8DD1',g2:'#7363AF'},  /* periwinkle -> roxo   */
+ feed    :{acc:'#0E7C96',g1:'#14A1AA',g2:'#147CA7'},  /* ciano -> azul        */
+ search  :{acc:'#8A4A88',g1:'#9A7DC6',g2:'#955593'},  /* lavanda -> magenta   */
+ pesquisa:{acc:'#14855E',g1:'#6F9D57',g2:'#14855E'},  /* verde                */
+ notif   :{acc:'#A35A14',g1:'#C7726B',g2:'#A35A14'},  /* salmão -> âmbar      */
+ profile :{acc:'#0E7A70',g1:'#31A37F',g2:'#148485'}   /* esmeralda -> teal    */
+};
+function aplicarTema(aba){
+  const t=TAB_TEMA[aba]; if(!t) return;
+  const r=document.querySelector('.ph');
+  r.style.setProperty('--acc',t.acc);
+  r.style.setProperty('--g1',t.g1);
+  r.style.setProperty('--g2',t.g2);
+  const mt=document.querySelector('meta[name="theme-color"]');
+  if(mt) mt.setAttribute('content',t.g2);
+}
+
+function goScreen(s){
+ ['feed','search','ponto','pesquisa','notif','profile'].forEach(x=>document.getElementById('scr'+x[0].toUpperCase()+x.slice(1)).classList.add('hidden'));
+ document.querySelectorAll('.tab').forEach(t=>{t.classList.remove('on');t.querySelector('.td').style.background='';});
+ const tg=document.getElementById('tb-'+s);tg.classList.add('on');tg.querySelector('.td').style.background='#fff';
+ document.getElementById('scr'+s[0].toUpperCase()+s.slice(1)).classList.remove('hidden');
+ if(s==='ponto')backToList();
+ if(s==='profile')profTab(0,document.querySelectorAll('#scrProfile .pt2')[0]);
+ aplicarTema(s);
+ if(s==='pesquisa')pqReset();
+ if(s==='notif'){document.getElementById('notifBadge').style.display='none';}
+}
+
+/* ================= ABA PESQUISA — dados e lógica ================= */
+const PQ_AREAS=['Imunologia','Bioquímica','Bioinformática','Neurociência','Farmacologia','Ecologia','Genética','Materiais','Energia','Automação','Fluidos','Estruturas','Robótica','Dados'];
+const PQ_SKILLS=['Python','Análise de dados','Estatística','Laboratório úmido','Microscopia','Modelagem CAD','Simulação numérica','Escrita científica','Eletrônica','Cultura celular','MATLAB','Campo'];
+const PQ_HORAS=['12h/semana','16h/semana','20h/semana','Flexível'];
+const PQ_BOLSA=['Só com bolsa','Bolsa ou voluntária','Tanto faz'];
+
+const PQ_VAGAS=[
+{id:'imuno-tumores',t:'IC em Imunologia de Tumores Sólidos',area:'Imunologia',tipo:'PIBIC',valor:'R$ 700,90',horas:20,lab:'LIM',unidade:'CCS',inst:'Instituto de Microbiologia Paulo de Góes',labNome:'Laboratório de Imunologia Molecular',prof:'Profa. Dra. Helena Castro',quando:'há 6 dias',vagas:'1 vaga',elig:4,skills:['Cultura celular','Laboratório úmido','Análise de dados'],
+sobre:'Projeto voltado à caracterização de células T reguladoras no microambiente de tumores sólidos, com uso intensivo de citometria de fluxo e cultura celular.',
+req:['Ter cursado Biologia Celular','Disponibilidade de 20h semanais presenciais','Interesse em imunologia experimental']},
+{id:'imuno-citometria',t:'IC em Citometria de Fluxo Aplicada',area:'Imunologia',tipo:'Voluntária',valor:'Sem bolsa',horas:12,lab:'LIM',unidade:'CCS',inst:'Instituto de Microbiologia Paulo de Góes',labNome:'Laboratório de Imunologia Molecular',prof:'Profa. Dra. Helena Castro',quando:'há 1 semana',vagas:'1 vaga',elig:3,skills:['Laboratório úmido','Estatística','Microscopia'],
+sobre:'Padronização de painéis multiparamétricos de citometria de fluxo para fenotipagem celular, com treinamento completo no equipamento.',
+req:['A partir do 3º período','Disponibilidade de 12h semanais','Não exige experiência prévia']},
+{id:'bioq-proteinas',t:'IC em Engenharia de Proteínas Termoestáveis',area:'Bioquímica',tipo:'PIBIC',valor:'R$ 700,90',horas:20,lab:'LBP',unidade:'CCMN',inst:'Instituto de Química',labNome:'Laboratório de Bioquímica de Proteínas',prof:'Profa. Dra. Marina Alves',quando:'há 1 semana',vagas:'1 vaga',elig:4,skills:['Laboratório úmido','Modelagem CAD','Python'],
+sobre:'Desenho racional e expressão heteróloga de variantes proteicas com maior estabilidade térmica, voltado a aplicações industriais em biocatálise.',
+req:['Ter cursado Bioquímica I','Familiaridade com técnicas de purificação','20h semanais']},
+{id:'gen-bioinformatica',t:'IC em Bioinformática e Genômica de Populações',area:'Bioinformática',tipo:'Voluntária',valor:'Sem bolsa',horas:16,lab:'LGM',unidade:'CCS',inst:'Instituto de Biologia',labNome:'Laboratório de Genética Molecular',prof:'Prof. Dr. Paulo Tavares',quando:'há 1 semana',vagas:'1 vaga',elig:2,skills:['Python','Análise de dados','Estatística'],
+sobre:'Análise de dados de sequenciamento em larga escala para estudo de estrutura populacional, com pipelines em Python e R. Atividade majoritariamente remota.',
+req:['Noções de programação (qualquer linguagem)','A partir do 2º período','Trabalho remoto com reuniões semanais']},
+{id:'neuro-circuitos',t:'IC em Circuitos Neuronais do Desenvolvimento',area:'Neurociência',tipo:'PIBIC',valor:'R$ 700,90',horas:20,lab:'LND',unidade:'CCS',inst:'Instituto de Biofísica Carlos Chagas Filho',labNome:'Laboratório de Neurobiologia do Desenvolvimento',prof:'Prof. Dr. Ricardo Lemos',quando:'há 1 semana',vagas:'1 vaga',elig:4,skills:['Microscopia','Análise de dados','Laboratório úmido'],
+sobre:'Investigação da formação de circuitos neuronais no córtex em desenvolvimento, combinando microscopia confocal e análise quantitativa de imagem.',
+req:['A partir do 4º período','Ter cursado Fisiologia ou Neuroanatomia','20h semanais presenciais']},
+{id:'farma-cardiovascular',t:'IC em Farmacologia Cardiovascular',area:'Farmacologia',tipo:'PIBIC',valor:'R$ 700,90',horas:20,lab:'LFC',unidade:'CCS',inst:'Instituto de Ciências Biomédicas',labNome:'Laboratório de Farmacologia Cardiovascular',prof:'Profa. Dra. Beatriz Nunes',quando:'há 2 semanas',vagas:'1 vaga',elig:4,skills:['Laboratório úmido','Estatística','Escrita científica'],
+sobre:'Avaliação de novos compostos vasodilatadores em modelos ex vivo, com registro de reatividade vascular e análise farmacodinâmica.',
+req:['Ter cursado Farmacologia Básica','A partir do 4º período','20h semanais']},
+{id:'mec-fadiga',t:'IC em Fadiga de Materiais Metálicos',area:'Materiais',tipo:'PIBIC',valor:'R$ 700,90',horas:20,lab:'LEM',unidade:'CT',inst:'Instituto Politécnico de Macaé',labNome:'Laboratório de Ensaios Mecânicos',prof:'Prof. Dr. Elvis O. López',quando:'há 3 dias',vagas:'2 vagas',elig:3,skills:['Simulação numérica','Análise de dados','MATLAB'],
+sobre:'Caracterização do comportamento em fadiga de ligas metálicas empregadas no setor de óleo e gás, com ensaios cíclicos e correlação com modelos numéricos.',
+req:['A partir do 3º período de Engenharia','Ter cursado Resistência dos Materiais','Interesse em ensaios experimentais']},
+{id:'mec-corrosao',t:'IC em Corrosão e Proteção de Superfícies',area:'Materiais',tipo:'Voluntária',valor:'Sem bolsa',horas:12,lab:'LCM',unidade:'CT',inst:'Instituto Politécnico de Macaé',labNome:'Laboratório de Corrosão e Materiais',prof:'Prof. Dr. Robson Mendes Matos',quando:'há 5 dias',vagas:'1 vaga',elig:2,skills:['Laboratório úmido','Escrita científica','Análise de dados'],
+sobre:'Estudo de revestimentos protetivos contra corrosão em ambiente marinho, com ensaios eletroquímicos e exposição acelerada em câmara de névoa salina.',
+req:['A partir do 2º período','Ter cursado Química Geral','12h semanais']},
+{id:'mec-fluidos',t:'IC em Escoamento Multifásico em Dutos',area:'Fluidos',tipo:'PIBIC',valor:'R$ 700,90',horas:20,lab:'LDF',unidade:'CT',inst:'Instituto Politécnico de Macaé',labNome:'Laboratório de Dinâmica de Fluidos',prof:'Profa. Dra. Carla Andrade',quando:'há 1 semana',vagas:'1 vaga',elig:4,skills:['Simulação numérica','Python','MATLAB'],
+sobre:'Modelagem CFD de escoamento óleo-água-gás em dutos horizontais, com validação em bancada experimental instrumentada.',
+req:['Ter cursado Mecânica dos Fluidos','Familiaridade com Python ou MATLAB','A partir do 4º período']},
+{id:'auto-robotica',t:'IC em Robótica Aplicada à Inspeção Industrial',area:'Robótica',tipo:'PIBIC',valor:'R$ 700,90',horas:16,lab:'LAR',unidade:'CT',inst:'Instituto Politécnico de Macaé',labNome:'Laboratório de Automação e Robótica',prof:'Prof. Dr. Thiago Ramalho',quando:'há 4 dias',vagas:'2 vagas',elig:3,skills:['Eletrônica','Python','Modelagem CAD'],
+sobre:'Desenvolvimento de plataforma robótica de baixo custo para inspeção de estruturas metálicas, integrando visão computacional e sensores embarcados.',
+req:['A partir do 3º período','Noções de eletrônica ou programação','16h semanais']},
+{id:'energia-solar',t:'IC em Eficiência de Módulos Fotovoltaicos',area:'Energia',tipo:'Voluntária',valor:'Sem bolsa',horas:12,lab:'LES',unidade:'CT',inst:'Instituto Politécnico de Macaé',labNome:'Laboratório de Energia e Sustentabilidade',prof:'Profa. Dra. Renata Bittencourt',quando:'há 2 semanas',vagas:'1 vaga',elig:2,skills:['Análise de dados','Estatística','Campo'],
+sobre:'Monitoramento de desempenho de módulos fotovoltaicos sob condições costeiras, avaliando perdas por sujidade, temperatura e salinidade.',
+req:['A partir do 2º período','Disponibilidade para coleta em campo','12h semanais']},
+{id:'eco-conserva',t:'IC em Ecologia de Restinga',area:'Ecologia',tipo:'Voluntária',valor:'Sem bolsa',horas:16,lab:'LEC',unidade:'CCS',inst:'Instituto de Biologia',labNome:'Laboratório de Ecologia e Conservação',prof:'Prof. Dr. André Vasconcelos',quando:'há 2 semanas',vagas:'1 vaga',elig:2,skills:['Campo','Estatística','Análise de dados'],
+sobre:'Levantamento da composição florística de áreas de restinga sob pressão de urbanização, com análise estatística de diversidade.',
+req:['Disponibilidade para saídas de campo','A partir do 2º período','Não exige experiência prévia']}
+];
+
+const PQ_LABS=[
+{sig:'LEM',nome:'Laboratório de Ensaios Mecânicos',inst:'Instituto Politécnico de Macaé',unidade:'CT',prof:'Prof. Dr. Elvis O. López',tags:['Materiais','Fadiga','Metalurgia'],membros:12,pubs:34,vagas:2},
+{sig:'LCM',nome:'Laboratório de Corrosão e Materiais',inst:'Instituto Politécnico de Macaé',unidade:'CT',prof:'Prof. Dr. Robson Mendes Matos',tags:['Materiais','Eletroquímica','Corrosão'],membros:9,pubs:21,vagas:1},
+{sig:'LDF',nome:'Laboratório de Dinâmica de Fluidos',inst:'Instituto Politécnico de Macaé',unidade:'CT',prof:'Profa. Dra. Carla Andrade',tags:['Fluidos','CFD','Óleo e Gás'],membros:11,pubs:28,vagas:1},
+{sig:'LAR',nome:'Laboratório de Automação e Robótica',inst:'Instituto Politécnico de Macaé',unidade:'CT',prof:'Prof. Dr. Thiago Ramalho',tags:['Robótica','Automação','Visão Computacional'],membros:10,pubs:17,vagas:2},
+{sig:'LES',nome:'Laboratório de Energia e Sustentabilidade',inst:'Instituto Politécnico de Macaé',unidade:'CT',prof:'Profa. Dra. Renata Bittencourt',tags:['Energia','Fotovoltaica','Sustentabilidade'],membros:8,pubs:15,vagas:1},
+{sig:'LIM',nome:'Laboratório de Imunologia Molecular',inst:'Instituto de Microbiologia Paulo de Góes',unidade:'CCS',prof:'Profa. Dra. Helena Castro',tags:['Imunologia','Oncologia','Biologia Celular'],membros:14,pubs:38,vagas:2},
+{sig:'LBP',nome:'Laboratório de Bioquímica de Proteínas',inst:'Instituto de Química',unidade:'CCMN',prof:'Profa. Dra. Marina Alves',tags:['Bioquímica','Biotecnologia','Química de Proteínas'],membros:9,pubs:27,vagas:1},
+{sig:'LGM',nome:'Laboratório de Genética Molecular',inst:'Instituto de Biologia',unidade:'CCS',prof:'Prof. Dr. Paulo Tavares',tags:['Genética','Bioinformática','Genômica'],membros:8,pubs:19,vagas:1},
+{sig:'LND',nome:'Laboratório de Neurobiologia do Desenvolvimento',inst:'Instituto de Biofísica Carlos Chagas Filho',unidade:'CCS',prof:'Prof. Dr. Ricardo Lemos',tags:['Neurociência','Biofísica','Desenvolvimento'],membros:11,pubs:52,vagas:1},
+{sig:'LFC',nome:'Laboratório de Farmacologia Cardiovascular',inst:'Instituto de Ciências Biomédicas',unidade:'CCS',prof:'Profa. Dra. Beatriz Nunes',tags:['Farmacologia','Fisiologia','Cardiologia'],membros:10,pubs:31,vagas:1},
+{sig:'LEC',nome:'Laboratório de Ecologia e Conservação',inst:'Instituto de Biologia',unidade:'CCS',prof:'Prof. Dr. André Vasconcelos',tags:['Ecologia','Conservação','Estatística Ambiental'],membros:13,pubs:44,vagas:0}
+];
+
+
+const LAB_GRAD={
+ LBP:['#31A37F','#148485'], LEC:['#6F9D57','#14855E'], LFC:['#C7726B','#A35A14'],
+ LGM:['#9A7DC6','#955593'], LIM:['#6B8DD1','#7363AF'], LND:['#14A1AA','#147CA7'],
+ LEM:['#6B8DD1','#7363AF'], LCM:['#C7726B','#A35A14'], LDF:['#14A1AA','#147CA7'],
+ LAR:['#9A7DC6','#955593'], LES:['#31A37F','#148485']
+};
+const gradDe=sig=>{const g=LAB_GRAD[sig]||['#6B8DD1','#7363AF'];return `linear-gradient(135deg,${g[0]},${g[1]})`;};
+
+let pqPerfil={ies:'',curso:'',periodo:0,areas:[],skills:[],horas:'',bolsa:''};
+let pqAba=0, pqRank=[];
+
+function pqChips(elId,arr,campo,max){
+  const el=document.getElementById(elId); if(!el) return;
+  el.innerHTML=arr.map(a=>`<button class="pq-chip" data-v="${a}" onclick="pqTog('${campo}','${a}',${max||0},this)">${a}</button>`).join('');
+}
+function pqTog(campo,val,max,btn){
+  if(max>0){
+    const i=pqPerfil[campo].indexOf(val);
+    if(i>=0){pqPerfil[campo].splice(i,1);btn.classList.remove('on');}
+    else{ if(pqPerfil[campo].length>=max) return; pqPerfil[campo].push(val); btn.classList.add('on'); }
+  } else {
+    pqPerfil[campo]=val;
+    btn.parentNode.querySelectorAll('.pq-chip').forEach(c=>c.classList.remove('on'));
+    btn.classList.add('on');
+  }
+  pqValida();
+}
+function pqValida(){
+  const b=document.getElementById('pqBtn'); if(!b) return;
+  pqPerfil.ies=document.getElementById('pqIes').value;
+  pqPerfil.curso=document.getElementById('pqCurso').value;
+  pqPerfil.periodo=parseInt(document.getElementById('pqPeriodo').value)||0;
+  const ok = pqPerfil.ies && pqPerfil.curso && pqPerfil.periodo>0 && pqPerfil.areas.length>0 && pqPerfil.horas && pqPerfil.bolsa;
+  b.disabled=!ok;
+}
+function pqScore(v){
+  let sc=0;
+  if(pqPerfil.areas.includes(v.area)) sc+=44; else sc+=8;
+  const inter=v.skills.filter(k=>pqPerfil.skills.includes(k)).length;
+  sc += inter*11;
+  const hAlvo=parseInt(pqPerfil.horas)||99;
+  if(pqPerfil.horas==='Flexível'||v.horas<=hAlvo) sc+=16; else sc+=4;
+  if(pqPerfil.bolsa==='Só com bolsa') sc += (v.tipo==='PIBIC'?14:0);
+  else sc+=12;
+  if(pqPerfil.periodo>=v.elig) sc+=14; else sc-=10;
+  return Math.max(12,Math.min(98,Math.round(sc)));
+}
+function pqBuscar(){
+  pqRank = PQ_VAGAS
+    .filter(v=> pqPerfil.bolsa==='Só com bolsa' ? v.tipo==='PIBIC' : true)
+    .map(v=>({...v,score:pqScore(v)}))
+    .sort((a,b)=>b.score-a.score);
+  document.getElementById('pqResumo').innerHTML =
+    `${pqPerfil.curso} · ${pqPerfil.periodo}º período<br>${pqPerfil.areas.join(' · ')} · ${pqPerfil.horas}`;
+  document.getElementById('pqPerfil').classList.add('hidden');
+  document.getElementById('pqDetalhe').classList.add('hidden');
+  document.getElementById('pqLista').classList.remove('hidden');
+  pqSeg(0);
+}
+function pqSeg(i){
+  pqAba=i;
+  document.getElementById('pqSeg0').classList.toggle('on',i===0);
+  document.getElementById('pqSeg1').classList.toggle('on',i===1);
+  document.getElementById('pqListaT').textContent = i===0?'Vagas de iniciação científica':'Laboratórios';
+  document.getElementById('pqListaS').textContent = i===0?'Ranqueadas pelo seu perfil.':'Grupos de pesquisa da sua instituição.';
+  const box=document.getElementById('pqResultados');
+  if(i===0){
+    document.getElementById('pqCount').innerHTML=`<b>${pqRank.length}</b> vagas compatíveis com o seu perfil`;
+    box.innerHTML = pqRank.length? pqRank.map(v=>`
+      <div class="vg" onclick="pqAbrir('${v.id}')">
+        <div class="vg-top">
+          <span class="vg-area">${v.area}</span>
+          <span class="vg-tipo ${v.tipo==='PIBIC'?'bolsa':'vol'}"><svg><use href="#ic-money"/></svg>${v.tipo}</span>
+          <span class="vg-match">${v.score}%</span>
+        </div>
+        <div class="vg-t">${v.t}</div>
+        <div class="vg-lab"><svg><use href="#ic-flask"/></svg><b>${v.lab}</b> · ${v.inst}</div>
+        <div class="vg-meta">
+          <span><svg><use href="#ic-clock"/></svg>${v.horas}h/semana</span>
+          <span><svg><use href="#ic-money"/></svg>${v.valor}</span>
+          <span><svg><use href="#ic-cal"/></svg>${v.quando}</span>
+        </div>
+        <div class="vg-bar"><i style="width:${v.score}%"></i></div>
+      </div>`).join('') : '<div class="pq-empty">Nenhuma vaga bate com esse filtro.<br>Tente aceitar vagas voluntárias também.</div>';
+  } else {
+    const labs = PQ_LABS.slice().sort((a,b)=>{
+      const aa=a.tags.some(t=>pqPerfil.areas.includes(t))?1:0;
+      const bb=b.tags.some(t=>pqPerfil.areas.includes(t))?1:0;
+      return bb-aa || b.vagas-a.vagas;
+    });
+    document.getElementById('pqCount').innerHTML=`<b>${labs.length}</b> laboratórios ativos`;
+    box.innerHTML = labs.map(l=>`
+      <div class="lb">
+        <div class="lb-ban" style="background:${gradDe(l.sig)}">
+          <span class="lb-ban-sig">${l.sig}</span>
+          <svg><use href="#ic-flask"/></svg>
+        </div>
+        <div class="lb-in">
+          <div class="lb-t">${l.nome}</div>
+          <div class="lb-inst">${l.inst}</div>
+          <div class="lb-prof" style="margin-top:7px;">${l.prof}</div>
+          <div class="lb-tags">${l.tags.map(t=>`<span class="lb-tag">${t}</span>`).join('')}</div>
+          <div class="lb-foot">
+            <span>${l.membros} membros · ${l.pubs} publicações</span>
+            <span class="lb-vg ${l.vagas?'':'zero'}">${l.vagas? l.vagas+(l.vagas>1?' vagas':' vaga') : 'sem vagas'}</span>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+}
+function pqAbrir(id){
+  const v=pqRank.find(x=>x.id===id)||PQ_VAGAS.find(x=>x.id===id);
+  if(!v) return;
+  document.getElementById('vdSig').textContent = v.lab+' · '+v.unidade;
+  document.querySelector('#pqDetalhe .vd-hero').style.background = gradDe(v.lab);
+  document.getElementById('vdBody').innerHTML=`
+    <div class="vg-top" style="margin-bottom:0;">
+      <span class="vg-area">${v.area}</span>
+      <span class="vg-tipo ${v.tipo==='PIBIC'?'bolsa':'vol'}"><svg><use href="#ic-money"/></svg>${v.tipo} · ${v.valor}</span>
+      <span class="vg-tipo vol"><svg><use href="#ic-clock"/></svg>${v.horas}h/semana</span>
+    </div>
+    <div class="vd-t">${v.t}</div>
+    <div class="vd-prof">${v.prof}</div>
+    <div class="vd-lab">${v.labNome} →</div>
+    ${v.score?`<div class="vd-sec" style="background:var(--acc)14;border-color:var(--acc)35;">
+      <div class="vd-sec-t"><svg><use href="#ic-trend"/></svg>Compatibilidade com seu perfil</div>
+      <div style="display:flex;align-items:center;gap:12px;">
+        <div style="font-size:30px;font-weight:800;color:var(--acc);line-height:1;font-family:'Geist Mono','SFMono-Regular',monospace;">${v.score}%</div>
+        <div style="flex:1;"><div class="vg-bar" style="margin-top:0;"><i style="width:${v.score}%"></i></div>
+        <div class="pq-hint" style="margin-top:6px;">Calculado sobre área, habilidades, carga horária e período.</div></div>
+      </div></div>`:''}
+    <div class="vd-sec">
+      <div class="vd-sec-t"><svg><use href="#ic-lines"/></svg>Sobre o projeto</div>
+      <div class="vd-p">${v.sobre}</div>
+    </div>
+    <div class="vd-sec">
+      <div class="vd-sec-t"><svg><use href="#ic-check"/></svg>Requisitos</div>
+      ${v.req.map(r=>`<div class="vd-req"><svg><use href="#ic-check"/></svg>${r}</div>`).join('')}
+    </div>
+    <div class="vd-sec">
+      <div class="vd-sec-t"><svg><use href="#ic-brief"/></svg>Detalhes</div>
+      <div class="vd-row"><span class="vd-row-l"><svg><use href="#ic-cal"/></svg>Publicada</span><span class="vd-row-v">${v.quando}</span></div>
+      <div class="vd-row"><span class="vd-row-l"><svg><use href="#ic-users2"/></svg>Vagas</span><span class="vd-row-v">${v.vagas}</span></div>
+      <div class="vd-row"><span class="vd-row-l"><svg><use href="#ic-cap"/></svg>Elegibilidade</span><span class="vd-row-v">A partir do ${v.elig}º período</span></div>
+      <div class="vd-row"><span class="vd-row-l"><svg><use href="#ic-mappin"/></svg>Unidade</span><span class="vd-row-v">${v.inst}</span></div>
+    </div>
+    <button class="vd-cta" onclick="alert('Candidatura enviada para ${v.prof.replace(/'/g,'')} — você será notificado na aba Notificações.')">Candidatar-se</button>`;
+  document.getElementById('pqLista').classList.add('hidden');
+  document.getElementById('pqDetalhe').classList.remove('hidden');
+}
+function pqVoltarLista(){
+  document.getElementById('pqDetalhe').classList.add('hidden');
+  document.getElementById('pqLista').classList.remove('hidden');
+}
+function pqVoltarPerfil(){
+  document.getElementById('pqLista').classList.add('hidden');
+  document.getElementById('pqDetalhe').classList.add('hidden');
+  document.getElementById('pqPerfil').classList.remove('hidden');
+}
+function pqReset(){
+  if(!document.getElementById('pqLista').classList.contains('hidden')) return;
+  if(!document.getElementById('pqDetalhe').classList.contains('hidden')) return;
+  document.getElementById('pqPerfil').classList.remove('hidden');
+}
+function pqInit(){
+  pqChips('pqAreas',PQ_AREAS,'areas',3);
+  pqChips('pqSkills',PQ_SKILLS,'skills',4);
+  pqChips('pqHoras',PQ_HORAS,'horas',0);
+  pqChips('pqBolsa',PQ_BOLSA,'bolsa',0);
+  ['pqIes','pqCurso','pqPeriodo'].forEach(id=>document.getElementById(id).addEventListener('change',pqValida));
+}
+pqInit();
+
+buildFeed();
+buildSearch();
+buildCourseList();
+buildNotifs();
+profTab(0,document.querySelectorAll('#scrProfile .pt2')[0]);
+// Tela inicial: Ponto de Partida
+document.getElementById('scrFeed').classList.add('hidden');
+document.getElementById('scrPonto').classList.remove('hidden');
+aplicarTema('ponto');
+// Alerta demo de notificação importante
+setTimeout(()=>showAlert('Rematrícula 2026.2','Prazo encerra hoje às 18h · UFRJ Macaé'),2000);
+</script>
+
+<div class="tabbar">
+<div class="tab on" id="tb-ponto" onclick="goScreen('ponto')"><svg><use href="#ic-pin"/></svg><div class="td" style="background:#fff;"></div></div>
+<div class="tab" id="tb-feed" onclick="goScreen('feed')"><svg><use href="#ic-home"/></svg><div class="td"></div></div>
+<div class="tab" id="tb-search" onclick="goScreen('search')"><svg><use href="#ic-search"/></svg><div class="td"></div></div>
+<div class="tab" id="tb-pesquisa" onclick="goScreen('pesquisa')"><svg><use href="#ic-flask"/></svg><div class="td"></div></div>
+<div class="tab" id="tb-notif" onclick="goScreen('notif')"><div class="tab-notif-wrap"><svg><use href="#ic-bell"/></svg><div class="notif-badge" id="notifBadge">1</div></div><div class="td"></div></div>
+<div class="tab" id="tb-profile" onclick="goScreen('profile')"><svg><use href="#ic-user"/></svg><div class="td"></div></div>
+</div>
+</div>
+</body>
+</html>
